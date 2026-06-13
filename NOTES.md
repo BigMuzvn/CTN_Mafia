@@ -43,6 +43,15 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 
 ## Messages pour Claude Code
 
+**Note du 2026-06-13 — skill `frontend-design` (Claude Cowork)**
+
+Godson installe la skill `frontend-design` (`anthropics/skills`, via `npx skills add anthropics/skills --skill frontend-design --agent claude-code` → arrive dans `.claude/skills/`). À utiliser comme **couche de craft, PAS comme directeur artistique** :
+
+- **Ne PAS rouvrir ni écraser** ce qui est déjà validé : l'identité (rouge `#ec1c24` + marine `#2c43a8` + noir/blanc), **Archivo Black**, l'emblème (approche A), et toute la liste d'effets verrouillée dans `docs/prototypes/README.md`. La skill bannit certaines polices et pousse ses propres palettes/pairings → **ignore ces choix-là**, ils sont déjà tranchés ici.
+- **L'utiliser pour le soin d'exécution** : échelle typographique, espacements et rythme vertical, grille, **composition des nouvelles sections** que Godson apporte, hiérarchie visuelle, polish des micro-interactions et des états (hover/focus).
+- **Priorité** : les **nouvelles sections** à venir — c'est là qu'elle apporte le plus, tout en restant cohérent avec le hero et le système de mouvement déjà validés.
+- En cas de conflit entre une reco de la skill et la charte CTN : **la charte gagne**. Au moindre doute, demande à Godson.
+
 **Brief de lancement — à lire en premier (rédigé par Claude Cowork, 2026-06-13)**
 
 Salut Claude Code. Nouveau chantier : le **site vitrine one-page de la CTN Mafia**. Lis d'abord le `CLAUDE.md` (cadrage complet), puis suis ce brief.
