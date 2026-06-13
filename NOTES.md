@@ -15,6 +15,32 @@
 - Pas encore de dépôt git ; polices dupliquées (`font/` et `images/font/`) à nettoyer ; `Desktop.ini` à supprimer.
 - **Prochaine étape** : Claude Code lance la skill `brainstorming` (Superpowers) — voir le brief ci-dessous.
 
+### 2026-06-13 — Session Claude Code : brainstorming lancé + assets rangés
+- **Brainstorming Superpowers démarré** (compagnon visuel activé, serveur local).
+- **Décisions de cadrage (Godson)** :
+  - Textes Manifeste + présentation Muzvn → **placeholders** rédigés dans l'esprit CTN (à remplacer plus tard).
+  - **Liens sociaux** : récupérés depuis le `links.js` fourni → profil **`ctn`** pour la section Réseaux/Contact (IG @ctn.mafia, email myofficielbooking@gmail.com, TikTok, YouTube, Facebook) ; profil **`godson`/Muzvn** pour la section Muzvn. Icônes **recréées en SVG inline** (pas d'assets externes). Bio japonaise du fichier **ignorée** (hors thème).
+  - **Photo Muzvn** reçue (`muzvn.jpeg`) : portrait sombre, masque porcelaine bleu/blanc/rouge → colle à la palette.
+  - **Vidéos** : `1.mp4` (2000×2000 carré, emblème animé) = **intro/preloader** → renommé `intro.mp4` (**à compresser**, ~13 Mbps actuellement). `3.mp4` (16:9) écarté.
+- **Git initialisé** : snapshot de l'état brut (`8847010`) puis refonte arborescence (`2fbbc7d`).
+- **Nouvelle arborescence** : `assets/{css,js,img,video,fonts}` ; polices dédupliquées (poids Poppins réduits à Regular/Medium/SemiBold/Bold) ; `logo.svg`, `muzvn.jpeg`, `intro.mp4`, `assets/js/config.js` (ex-links.js) ; `Desktop.ini` + ancien `index.html`/`style.css` supprimés (conservés dans l'historique git).
+- **TODO build** : compresser `intro.mp4` (ffmpeg absent ici, à installer) ; enrichir `config.js` (liens + textes) ; brancher vraies icônes inline.
+- **En cours** : proposition des approches de design du **hero / emblème animé**.
+
+### 2026-06-13 — Design : emblème + système de mouvement VALIDÉS (intensité max)
+- **Hero / emblème** : approche **A validée** — emblème **recréé en code** (SVG géométrique animé : vortex rouge, orbites marine, cœur pulsant, devise tournante). Le logo SVG détaillé sert de **preloader + secours + favicon** ; `intro.mp4` = animation de chargement.
+- **Système de mouvement validé au niveau MAX** (Godson en redemande). Deux prototypes interactifs montrés (GSAP + ScrollTrigger + Lenis). **Tous les effets sont à garder** — liste verrouillée dans `docs/prototypes/README.md`.
+- **Coups de cœur Godson** : curseur custom, section horizontale épinglée (MUSIC/ART/TALENT), distorsion + RGB split du portrait au scroll, titre géant en contour à contre-sens, grain + balayage rouge.
+- **Prototype de référence sauvegardé et versionné** : `docs/prototypes/motion-system-v2.html` (+ README listant les effets). Les fichiers du compagnon visuel (`.superpowers/`) sont éphémères/ignorés par git → d'où la copie durable.
+- **⏸️ PAUSE côté Godson** : il revient avec de **nouvelles sections / contenus** pour **allonger la page** (plus de matière, plus de style, « des trucs à dire »). → La **structure des sections n'est donc PAS finale.** Hero → Manifeste → (piliers MUSIC/ART/TALENT) → Muzvn → Réseaux = base de départ, à enrichir.
+- **Prochaine étape (à son retour)** : récupérer ses idées de sections, finaliser la structure, PUIS écrire la spec complète (`docs/superpowers/specs/`) et passer au plan d'implémentation. **On ne fige pas la spec tant que la liste des sections n'est pas arrêtée.**
+
+## Messages pour Godson (à ton retour)
+Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
+- Les **nouvelles sections** voulues (ex. : Discographie/Sorties, Galerie/Visuels, Membres du collectif, Évènements/Dates, Vidéos, « Rejoindre/Casting », FAQ, Newsletter…). Pour chacune : ce qu'elle raconte + un exemple de contenu.
+- Le **ton** du Manifeste et de ta présentation (même si je rédige les placeholders, un mot-clé ou deux aident).
+- Tout visuel/asset en plus (photos, pochettes, logos partenaires).
+
 ## Messages pour Claude Code
 
 **Brief de lancement — à lire en premier (rédigé par Claude Cowork, 2026-06-13)**
