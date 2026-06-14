@@ -38,3 +38,99 @@ a{color:inherit;text-decoration:none}
 
 /* focus visible (a11y) */
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* ============================================================
+   SECTIONS (Unité 2 — statique)
+   ============================================================ */
+
+/* ---- Emblème ---- */
+.emblem{overflow:visible}
+.emblem-orbits{transform-origin:100px 100px;animation:spin 34s linear infinite}
+.emblem-vortex{transform-origin:100px 100px;animation:spin 24s linear infinite reverse}
+.emblem-motto{transform-origin:100px 100px;animation:spin 60s linear infinite}
+.emblem-core{transform-origin:100px 100px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.72}}
+
+/* ---- Hero ---- */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-emblem{margin-bottom:-1rem}
+.hero-ctn{display:flex;justify-content:center;gap:.02em;font-family:var(--display);font-size:clamp(3rem,15vw,9rem);line-height:.85}
+.hero-mafia{display:block;font-family:var(--script);color:var(--red);font-size:clamp(1.8rem,7vw,3.6rem);margin-top:-.35em}
+.hero-accroche{margin-top:1.25rem;max-width:24ch;font-size:clamp(1rem,2.4vw,1.25rem);opacity:.85}
+.hero-scroll{position:absolute;bottom:1.6rem;left:0;right:0;font-size:.62rem;letter-spacing:.25em;opacity:.55}
+
+/* ---- Manifeste ---- */
+.manif-lines{font-size:clamp(1.4rem,4.5vw,3rem);font-weight:900}
+.manif-line{overflow:hidden}
+.manif-line span{display:block}
+.manif-punch{margin-top:1.5rem;font-size:clamp(1.2rem,3.5vw,2rem)}
+
+/* ---- Marquee ---- */
+.marquee{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:0}
+.marquee-row{display:inline-block;will-change:transform}
+.marquee-row span{display:inline-block;padding:1rem 0;font-family:var(--display);font-size:clamp(1.4rem,4vw,2.6rem)}
+
+/* ---- Origine (timeline) ---- */
+.origine-intro{font-size:clamp(1.3rem,4vw,2.2rem);margin-bottom:2.5rem}
+.timeline{list-style:none;display:grid;gap:2rem;margin-bottom:2rem}
+@media(min-width:768px){.timeline{grid-template-columns:repeat(3,1fr)}}
+.tl-step{border-top:2px solid var(--red);padding-top:1rem}
+.tl-an{font-family:var(--display);color:var(--red);font-size:clamp(1.4rem,4vw,2rem)}
+.tl-t{font-family:var(--display);font-size:1.2rem;margin:.4rem 0}
+.tl-d{opacity:.8}
+
+/* ---- Piliers (vertical par défaut = repli mobile) ---- */
+.piliers-title{font-size:clamp(1.6rem,5vw,3.4rem);margin-bottom:2rem}
+.piliers-track{display:flex;flex-direction:column}
+.pilier-panel{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center}
+.pilier-1{background:var(--ink);color:#fff}.pilier-1 .pilier-cle{color:var(--red)}
+.pilier-2{background:var(--paper);color:var(--ink)}
+.pilier-3{background:var(--navy);color:#fff}
+.pilier-num{font-family:var(--display);opacity:.4;letter-spacing:.2em}
+.pilier-cle{font-size:clamp(3rem,16vw,9rem);line-height:.9}
+.pilier-sur{text-transform:uppercase;letter-spacing:.2em;opacity:.8}
+#piliers{padding-bottom:0}
+
+/* ---- Piliers déployés ---- */
+.pd-row{padding:2rem 0;border-bottom:1px solid color-mix(in srgb, currentColor 18%, transparent)}
+.pd-cle{font-size:clamp(1.6rem,5vw,3rem)}
+.pd-num{color:var(--red)}
+.pd-sur{font-family:var(--body);font-style:normal;font-weight:600;opacity:.6;font-size:.5em}
+.pd-d{margin-top:.75rem;max-width:60ch;opacity:.85}
+
+/* ---- Collectif ---- */
+.col-intro{font-size:clamp(1.3rem,4vw,2.2rem);margin-bottom:2.5rem}
+.col-lead{display:grid;gap:2rem;align-items:center}
+@media(min-width:768px){.col-lead{grid-template-columns:minmax(0,42%) 1fr}}
+.col-portrait{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#0c1326}
+.col-portrait img{width:100%;height:100%;object-fit:cover}
+.col-nom{font-size:clamp(2rem,7vw,3.5rem)}
+.col-role{color:var(--red);font-weight:600;margin:.25rem 0 1rem}
+.col-text{opacity:.85;max-width:46ch}
+.col-members{list-style:none;margin-top:2rem;display:grid;gap:.5rem;opacity:.8}
+
+/* ---- Rejoindre ---- */
+.rejoindre-inner{text-align:center}
+.rej-title{font-size:clamp(1.8rem,6vw,4rem);margin-bottom:1rem}
+.rej-corps{max-width:55ch;margin:0 auto 2rem;opacity:.85}
+.btn-magnet{display:inline-block;min-height:44px;padding:1rem 2rem;background:var(--red);color:#fff;font-weight:700;border-radius:12px;will-change:transform}
+.rej-sous{margin-top:1rem;font-style:italic;opacity:.7}
+
+/* ---- Réseaux + Footer ---- */
+.reseaux-inner{text-align:center}
+.soc-grid{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:2rem 0}
+.soc-link{display:flex;flex-direction:column;align-items:center;gap:.4rem;min-width:64px;min-height:64px;justify-content:center;padding:.5rem;border-radius:14px;background:color-mix(in srgb, currentColor 8%, transparent);font-size:.7rem;will-change:transform}
+.ic{width:26px;height:26px;fill:currentColor}
+.reseaux-mail{display:inline-block;font-weight:700;border-bottom:3px solid var(--red);padding-bottom:3px}
+#footer{background:var(--ink);color:#fff;padding:clamp(3rem,8vh,6rem) var(--pad);text-align:center}
+.footer-inner{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.footer-motto{max-width:50ch;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.soc-list{list-style:none;display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.soc-list .soc-link{flex-direction:row;min-width:44px;min-height:44px}
+.footer-copy{font-size:.7rem;opacity:.5}
+
+/* ---- Accessibilité : reduced-motion (emblème) ---- */
+@media (prefers-reduced-motion: reduce){
+  .emblem-orbits,.emblem-vortex,.emblem-motto,.emblem-core{animation:none}
+}
