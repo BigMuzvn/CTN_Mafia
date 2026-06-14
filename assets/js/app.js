@@ -216,31 +216,17 @@
     let revealed = false;
     const reveal = () => {
       if (revealed) return; revealed = true;
+      lenis.start();                                  // débloque le scroll TOUT DE SUITE
       gsap.timeline()
         .to(pre, { opacity: 0, duration: .4, onComplete: () => pre.style.display = "none" })
         .fromTo(wipe, { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: .8, ease: "power4.inOut" }, "-=.1")
         .from(".hero-emblem", { scale: .6, opacity: 0, duration: .9, ease: "power3.out" }, "-=.5")
         .from(".hero-ctn span", { yPercent: 120, opacity: 0, stagger: .08, duration: .6, ease: "power3.out" }, "-=.6")
-        .from(".hero-mafia,.hero-accroche", { opacity: 0, y: 16, stagger: .1 }, "-=.3")
-        .add(() => lenis.start());
+        .from(".hero-mafia,.hero-accroche", { opacity: 0, y: 16, stagger: .1 }, "-=.3");
     };
     const timer = setTimeout(reveal, 2500);
     ["click", "wheel", "touchstart", "keydown"].forEach(e =>
       addEventListener(e, () => { clearTimeout(timer); reveal(); }, { once: true, passive: true }));
-
-    // ---- Fond qui morphe entre sections ----
-    const bg = document.querySelector(".bg-layer");
-    const COL = { ink: "#070707", paper: "#ffffff" };
-    const secs = [...document.querySelectorAll(".section[data-bg]")];
-    secs.forEach((sec, i) => {
-      ScrollTrigger.create({
-        trigger: sec, start: "top 55%", end: "bottom 45%",
-        onToggle: self => {
-          const target = self.isActive ? COL[sec.dataset.bg] : COL[(secs[i - 1]?.dataset.bg) || "ink"];
-          gsap.to(bg, { backgroundColor: target, duration: .8, ease: "power2.out" });
-        }
-      });
-    });
 
     // ---- Reveals de texte ----
     gsap.utils.toArray(".manif-line span").forEach(s =>
@@ -280,8 +266,10 @@
         .to(".hero-ctn", { letterSpacing: ".4em", ease: "none" }, 0)
         .to(".hero-word", { yPercent: -30, ease: "none" }, 0)
         .to(".hero-scroll", { opacity: 0, ease: "none" }, 0);
-      $("#hero").addEventListener("mousemove", e =>
+      const heroEl = $("#hero");
+      heroEl.addEventListener("mousemove", e =>
         gsap.to(".hero-emblem", { x: (e.clientX / innerWidth - .5) * 30, y: (e.clientY / innerHeight - .5) * 30, duration: .6 }));
+      heroEl.addEventListener("mouseleave", () => gsap.to(".hero-emblem", { x: 0, y: 0, duration: .6 }));
 
       const pil = document.getElementById("piliers");
       pil.classList.add("is-horizontal");
