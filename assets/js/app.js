@@ -205,7 +205,7 @@
     const grain = document.querySelector(".grain"); if (grain) grain.style.display = "block";
 
     // Lenis smooth scroll
-    const lenis = new Lenis({ lerp: .09 });
+    const lenis = new Lenis({ lerp: .12, wheelMultiplier: 1.2 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -254,13 +254,15 @@
     gsap.to(".kinetic-huge", { xPercent: -30, ease: "none",
       scrollTrigger: { trigger: "#manifeste", start: "top bottom", end: "bottom top", scrub: true } });
 
-    // ---- Marquee : défile + skew vélocité ----
+    // ---- Marquee : défile + skew vélocité (gaté à la visibilité) ----
     document.querySelectorAll(".marquee-row").forEach(row => {
-      let x = 0;
+      const half = row.scrollWidth / 2; let x = 0, active = true;
+      ScrollTrigger.create({ trigger: row, start: "top bottom", end: "bottom top", onToggle: s => active = s.isActive });
       gsap.ticker.add(() => {
+        if (!active) return;
         const v = ScrollTrigger.getVelocity() || 0;
         x -= 1.2 + Math.abs(v) / 220;
-        if (x < -row.scrollWidth / 2) x = 0;
+        if (x < -half) x += half;
         const sk = gsap.utils.clamp(-14, 14, v / -200);
         row.style.transform = `translateX(${x}px) skewX(${sk}deg)`;
       });
@@ -291,18 +293,26 @@
       const wrap = document.getElementById("col-portrait");
       const img = wrap && wrap.querySelector("img");
       if (img) {
-        const apply = () => {
+        const r = wrap.querySelector(".rgb-r"), b = wrap.querySelector(".rgb-b");
+        let active = false;
+        const apply = () => {                       // posé UNE fois (filtres statiques)
           const src = img.currentSrc || img.src;
-          const r = wrap.querySelector(".rgb-r"), b = wrap.querySelector(".rgb-b");
-          [r, b].forEach(l => { l.style.backgroundImage = `url("${src}")`; });
-          gsap.ticker.add(() => {
-            const v = gsap.utils.clamp(-60, 60, (ScrollTrigger.getVelocity() || 0) / 40);
-            r.style.transform = `translate(${v * .5}px,${v * .3}px)`; r.style.filter = "sepia(1) saturate(6) hue-rotate(-20deg)";
-            b.style.transform = `translate(${-v * .5}px,${-v * .3}px)`; b.style.filter = "sepia(1) saturate(6) hue-rotate(180deg)";
-            img.style.transform = `skewY(${v * .05}deg) scale(${1 + Math.abs(v) * .0012})`;
-          });
+          r.style.backgroundImage = b.style.backgroundImage = `url("${src}")`;
+          r.style.filter = "sepia(1) saturate(6) hue-rotate(-20deg)";
+          b.style.filter = "sepia(1) saturate(6) hue-rotate(180deg)";
         };
         if (img.complete) apply(); else img.addEventListener("load", apply, { once: true });
+        // n'exécute le RGB split QUE quand le Collectif est à l'écran
+        ScrollTrigger.create({ trigger: "#collectif", start: "top bottom", end: "bottom top",
+          onToggle: s => { active = s.isActive; r.style.opacity = b.style.opacity = active ? ".5" : "0";
+            if (!active) { r.style.transform = b.style.transform = img.style.transform = ""; } } });
+        gsap.ticker.add(() => {
+          if (!active) return;
+          const v = gsap.utils.clamp(-60, 60, (ScrollTrigger.getVelocity() || 0) / 40);
+          r.style.transform = `translate(${v * .5}px,${v * .3}px)`;
+          b.style.transform = `translate(${-v * .5}px,${-v * .3}px)`;
+          img.style.transform = `skewY(${v * .05}deg) scale(${1 + Math.abs(v) * .0012})`;
+        });
       }
       const sweep = document.getElementById("sweep");
       ScrollTrigger.create({ trigger: "#collectif", start: "top 80%", onEnter: () => {
