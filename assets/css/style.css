@@ -21,9 +21,21 @@ body{font-family:var(--body);background:var(--ink);color:var(--paper);overflow-x
 img,svg,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 
-/* couches globales (animées plus tard) */
+/* couches globales */
 .bg-layer{position:fixed;inset:0;z-index:-2;background:var(--ink)}
-.grain,.cursor,.cursor-dot,.preloader,.wipe,.sweep{display:none} /* activées par JS (Phase 2) */
+/* grain : masqué par défaut, activé par JS */
+.grain{display:none;position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,3%)}50%{transform:translate(4%,-5%)}75%{transform:translate(-3%,6%)}100%{transform:translate(5%,2%)}}
+/* curseur custom : masqué par défaut, activé par JS (pointeur fin) */
+.cursor{display:none;position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;z-index:90;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s,background .25s}
+.cursor.big{width:74px;height:74px;background:#fff}
+.cursor-dot{display:none;position:fixed;top:0;left:0;width:5px;height:5px;background:var(--red);border-radius:50%;z-index:91;pointer-events:none;transform:translate(-50%,-50%)}
+/* préloader : visible par défaut (couvre dès le 1er paint) ; masqué en reduced-motion */
+.preloader{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+.wipe{position:fixed;inset:0;z-index:99;background:var(--paper);transform:scaleY(0);transform-origin:bottom}
+.sweep{position:fixed;inset:0;z-index:70;background:var(--red);transform:scaleX(0);transform-origin:left;pointer-events:none}
 
 /* sections de base : alternance noir/blanc via data-attr posé par app.js (Task 5) */
 .section{position:relative;padding:clamp(4rem,12vh,9rem) var(--pad)}
@@ -130,7 +142,34 @@ a{color:inherit;text-decoration:none}
 .soc-list .soc-link{flex-direction:row;min-width:44px;min-height:44px}
 .footer-copy{font-size:.7rem;opacity:.5}
 
-/* ---- Accessibilité : reduced-motion (emblème) ---- */
+/* ============================================================
+   MOUVEMENT (Unités 3-4)
+   ============================================================ */
+
+/* ---- Titre géant cinétique (manifeste) ---- */
+.kinetic{overflow:hidden;margin-top:3rem}
+.kinetic-huge{white-space:nowrap;font-family:var(--display);font-size:clamp(3rem,14vw,12rem);color:transparent;-webkit-text-stroke:2px currentColor;text-stroke:2px currentColor}
+
+/* ---- Collectif : calques RGB split (desktop only via JS) ---- */
+.col-portrait .rgb{position:absolute;inset:0;background-size:cover;background-position:center;mix-blend-mode:screen;opacity:0;pointer-events:none}
+@media(min-width:768px) and (hover:hover){ .col-portrait .rgb{opacity:.5} }
+
+/* ---- Piliers : piste horizontale (desktop pointeur fin) ---- */
+@media(min-width:768px) and (hover:hover){
+  #piliers.is-horizontal{overflow:hidden;padding-bottom:0}
+  #piliers.is-horizontal .piliers-track{flex-direction:row;width:300vw;height:100vh}
+  #piliers.is-horizontal .pilier-panel{width:100vw;height:100vh;min-height:0}
+}
+
+/* ---- Accessibilité : reduced-motion ---- */
 @media (prefers-reduced-motion: reduce){
   .emblem-orbits,.emblem-vortex,.emblem-motto,.emblem-core{animation:none}
+  .preloader,.wipe,.sweep,.cursor,.cursor-dot,.grain{display:none!important}
+  .marquee-row{transform:none!important}
+  body{cursor:auto!important}
+}
+/* ---- Curseur natif sur tactile/pointeur grossier ---- */
+@media (hover:none),(pointer:coarse){
+  .cursor,.cursor-dot{display:none!important}
+  body{cursor:auto}
 }

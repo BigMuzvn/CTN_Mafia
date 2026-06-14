@@ -77,7 +77,8 @@
           ${C.manifeste.lignes.map(l => `<p class="manif-line"><span>${l}</span></p>`).join("")}
         </div>
         <p class="punch manif-punch">${C.manifeste.punch}</p>
-      </div>`;
+      </div>
+      <div class="kinetic" aria-hidden="true"><div class="kinetic-huge">CTN MAFIA — FOR MUSIC FOR ART FOR TALENT — </div></div>`;
   };
 
   R.renderMarquee = ({ C }) => {
@@ -139,6 +140,7 @@
         <div class="col-lead">
           <figure class="col-portrait" id="col-portrait">
             ${lead.photo ? `<img src="${lead.photo}" alt="Portrait de ${esc(lead.nom)}" loading="lazy" width="800" height="1000">` : ""}
+            <span class="rgb rgb-r" aria-hidden="true"></span><span class="rgb rgb-b" aria-hidden="true"></span>
           </figure>
           <div class="col-bio">
             <h3 class="col-nom h-display">${lead.nom}</h3>
@@ -183,6 +185,151 @@
         <p class="footer-copy">© 2026 CTN Mafia — From the neighborhood to the world.</p>
       </div>`;
     window.CTNfillSocials();
+  };
+
+  /* ---- Système de mouvement (Phase 2) ---- */
+  window.CTNinitMotion = ({ C, $ }) => {
+    const pre = $("#preloader"), wipe = $("#wipe");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const desktop = matchMedia("(min-width:768px)").matches;
+    const big = desktop && fine;
+
+    if (reduce || !window.gsap) {            // page statique déjà lisible
+      if (pre) pre.style.display = "none";
+      if (wipe) wipe.style.display = "none";
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+
+    const grain = document.querySelector(".grain"); if (grain) grain.style.display = "block";
+
+    // Lenis smooth scroll
+    const lenis = new Lenis({ lerp: .09 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+
+    // ---- Préloader -> rideau -> hero (timeout/skip anti-blocage) ----
+    pre.innerHTML = `<div class="pre-emblem">${window.CTNemblem(120)}</div><p class="pre-lbl">CTN MAFIA</p>`;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return; revealed = true;
+      gsap.timeline()
+        .to(pre, { opacity: 0, duration: .4, onComplete: () => pre.style.display = "none" })
+        .fromTo(wipe, { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: .8, ease: "power4.inOut" }, "-=.1")
+        .from(".hero-emblem", { scale: .6, opacity: 0, duration: .9, ease: "power3.out" }, "-=.5")
+        .from(".hero-ctn span", { yPercent: 120, opacity: 0, stagger: .08, duration: .6, ease: "power3.out" }, "-=.6")
+        .from(".hero-mafia,.hero-accroche", { opacity: 0, y: 16, stagger: .1 }, "-=.3")
+        .add(() => lenis.start());
+    };
+    const timer = setTimeout(reveal, 2500);
+    ["click", "wheel", "touchstart", "keydown"].forEach(e =>
+      addEventListener(e, () => { clearTimeout(timer); reveal(); }, { once: true, passive: true }));
+
+    // ---- Fond qui morphe entre sections ----
+    const bg = document.querySelector(".bg-layer");
+    const COL = { ink: "#070707", paper: "#ffffff" };
+    const secs = [...document.querySelectorAll(".section[data-bg]")];
+    secs.forEach((sec, i) => {
+      ScrollTrigger.create({
+        trigger: sec, start: "top 55%", end: "bottom 45%",
+        onToggle: self => {
+          const target = self.isActive ? COL[sec.dataset.bg] : COL[(secs[i - 1]?.dataset.bg) || "ink"];
+          gsap.to(bg, { backgroundColor: target, duration: .8, ease: "power2.out" });
+        }
+      });
+    });
+
+    // ---- Reveals de texte ----
+    gsap.utils.toArray(".manif-line span").forEach(s =>
+      gsap.fromTo(s, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: s, start: "top 88%" } }));
+    gsap.utils.toArray(".origine-intro,.col-intro,.piliers-title,.tl-step,.pd-row").forEach(n =>
+      gsap.from(n, { y: 30, opacity: 0, duration: .8, ease: "power3.out",
+        scrollTrigger: { trigger: n, start: "top 85%" } }));
+
+    // ---- Titre cinétique (contre-sens) ----
+    gsap.to(".kinetic-huge", { xPercent: -30, ease: "none",
+      scrollTrigger: { trigger: "#manifeste", start: "top bottom", end: "bottom top", scrub: true } });
+
+    // ---- Marquee : défile + skew vélocité ----
+    document.querySelectorAll(".marquee-row").forEach(row => {
+      let x = 0;
+      gsap.ticker.add(() => {
+        const v = ScrollTrigger.getVelocity() || 0;
+        x -= 1.2 + Math.abs(v) / 220;
+        if (x < -row.scrollWidth / 2) x = 0;
+        const sk = gsap.utils.clamp(-14, 14, v / -200);
+        row.style.transform = `translateX(${x}px) skewX(${sk}deg)`;
+      });
+    });
+
+    // ---- Entrées en cascade des icônes ----
+    gsap.utils.toArray(".soc-grid").forEach(g =>
+      gsap.from(g.children, { y: 24, opacity: 0, stagger: .07, duration: .5, ease: "power3.out",
+        scrollTrigger: { trigger: g, start: "top 88%" } }));
+
+    // ---- Desktop (pointeur fin) : hero pin, piliers horizontal, RGB split ----
+    if (big) {
+      gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "+=100%", pin: true, scrub: true } })
+        .to(".hero-emblem", { scale: 1.5, rotate: 90, opacity: .15, ease: "none" }, 0)
+        .to(".hero-ctn", { letterSpacing: ".4em", ease: "none" }, 0)
+        .to(".hero-word", { yPercent: -30, ease: "none" }, 0)
+        .to(".hero-scroll", { opacity: 0, ease: "none" }, 0);
+      $("#hero").addEventListener("mousemove", e =>
+        gsap.to(".hero-emblem", { x: (e.clientX / innerWidth - .5) * 30, y: (e.clientY / innerHeight - .5) * 30, duration: .6 }));
+
+      const pil = document.getElementById("piliers");
+      pil.classList.add("is-horizontal");
+      const track = document.getElementById("piliers-track");
+      gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: "none",
+        scrollTrigger: { trigger: pil, start: "top top",
+          end: () => "+=" + (track.scrollWidth - innerWidth), pin: true, scrub: true, invalidateOnRefresh: true } });
+
+      const wrap = document.getElementById("col-portrait");
+      const img = wrap && wrap.querySelector("img");
+      if (img) {
+        const apply = () => {
+          const src = img.currentSrc || img.src;
+          const r = wrap.querySelector(".rgb-r"), b = wrap.querySelector(".rgb-b");
+          [r, b].forEach(l => { l.style.backgroundImage = `url("${src}")`; });
+          gsap.ticker.add(() => {
+            const v = gsap.utils.clamp(-60, 60, (ScrollTrigger.getVelocity() || 0) / 40);
+            r.style.transform = `translate(${v * .5}px,${v * .3}px)`; r.style.filter = "sepia(1) saturate(6) hue-rotate(-20deg)";
+            b.style.transform = `translate(${-v * .5}px,${-v * .3}px)`; b.style.filter = "sepia(1) saturate(6) hue-rotate(180deg)";
+            img.style.transform = `skewY(${v * .05}deg) scale(${1 + Math.abs(v) * .0012})`;
+          });
+        };
+        if (img.complete) apply(); else img.addEventListener("load", apply, { once: true });
+      }
+      const sweep = document.getElementById("sweep");
+      ScrollTrigger.create({ trigger: "#collectif", start: "top 80%", onEnter: () => {
+        gsap.fromTo(sweep, { scaleX: 0, transformOrigin: "left" }, { scaleX: 1, duration: .4, ease: "power2.in",
+          onComplete: () => gsap.to(sweep, { scaleX: 0, transformOrigin: "right", duration: .5, ease: "power2.out" }) });
+      }});
+      gsap.fromTo("#col-portrait", { yPercent: 10 }, { yPercent: -10, ease: "none",
+        scrollTrigger: { trigger: "#collectif", start: "top bottom", end: "bottom top", scrub: true } });
+    } else {
+      gsap.from(".hero-emblem", { scale: .9, opacity: .4,
+        scrollTrigger: { trigger: "#hero", start: "top top", scrub: true } });
+    }
+
+    // ---- Curseur custom + boutons magnétiques (pointeur fin) ----
+    if (fine) {
+      const cur = document.querySelector(".cursor"), dot = document.querySelector(".cursor-dot");
+      cur.style.display = dot.style.display = "block"; document.body.style.cursor = "none";
+      let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+      addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+      const loop = () => { cx += (mx - cx) * .18; cy += (my - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
+      loop();
+      document.querySelectorAll("a,.soc-link,.btn-magnet").forEach(b => {
+        b.addEventListener("mouseenter", () => cur.classList.add("big"));
+        b.addEventListener("mouseleave", () => { cur.classList.remove("big"); gsap.to(b, { x: 0, y: 0, duration: .4, ease: "elastic.out(1,.4)" }); });
+        b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .4, y: (e.clientY - r.top - r.height / 2) * .4, duration: .3 }); });
+      });
+    }
   };
 
   /* ---- Boot ---- */
