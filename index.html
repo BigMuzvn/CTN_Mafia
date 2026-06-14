@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CTN Mafia — For music, for art, for talent</title>
+  <meta name="description" content="CTN Mafia : un collectif né dans le quartier. Musique, art, talent. From the neighborhood to the world.">
+  <meta name="theme-color" content="#070707">
+
+  <!-- Open Graph (cf. Task 31 pour og-cover.png) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CTN Mafia — For music, for art, for talent">
+  <meta property="og:description" content="Un collectif né dans le quartier. Musique, art, talent. From the neighborhood to the world.">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta property="og:url" content="https://example.github.io/ctn-mafia/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CTN Mafia">
+  <meta name="twitter:description" content="Un collectif né dans le quartier. Musique, art, talent.">
+  <meta name="twitter:image" content="assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- couches globales -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="preloader" id="preloader" aria-hidden="true"></div>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+
+  <main id="app">
+    <header id="hero" class="section"></header>
+    <section id="manifeste" class="section"></section>
+    <div class="marquee" data-marquee></div>
+    <section id="origine" class="section"></section>
+    <section id="piliers" class="section"></section>
+    <section id="piliers-detail" class="section"></section>
+    <section id="collectif" class="section"></section>
+    <section id="rejoindre" class="section"></section>
+    <section id="reseaux" class="section"></section>
+  </main>
+  <footer id="footer"></footer>
+
+  <!-- sprite d'icônes injecté par app.js (Task 16) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="icon-sprite"></svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
