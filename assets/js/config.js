@@ -1,45 +1,71 @@
-// ============================================================
-// CONFIG — C'EST ICI QUE TU MODIFIES TES INFOS.
-// Remplace chaque url: "#" par ta vraie URL :
-//   - Email     → "mailto:ton@email.com"
-//   - WhatsApp  → "https://wa.me/33XXXXXXXXX" (numéro sans + ni espaces)
-//   - Les autres → l'URL complète de ton profil
-// Pour ajouter/retirer/réordonner un lien : édite simplement la liste.
-// color = fond du badge (couleur officielle de la marque)
-// label = texte affiché sur le bouton
-// dark: true = icône noire (pour les fonds clairs comme Snapchat)
-// ============================================================
-
-const IG_GRADIENT =
-  "radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%)";
-
-const CONFIG = {
-  godson: {
-    name: "Godson",
-    aka: "Muzvn",
-    bio: "マフィアへようこそ",
-    photo: "assets/photos/muzvnpic.jpeg",
-    links: [
-      { label: "Instagram",         url: "https://www.instagram.com/iam_muzvn", icon: "assets/icons/instagram.svg", color: IG_GRADIENT, dark: false },
-      { label: "Email",             url: "mailto:lemayeprivate@gmail.com", icon: "assets/icons/gmail.svg",     color: "#EA4335",   dark: false },
-      { label: "Snapchat",          url: "https://snapchat.com/t/3DsfG0nL", icon: "assets/icons/snapchat.svg",  color: "#FFFC00",   dark: true  },
-      { label: "WhatsApp",          url: "https://wa.me/2290155377463", icon: "assets/icons/whatsapp.svg",  color: "#25D366",   dark: false },
-      { label: "X",                 url: "https://x.com/iammuzvn", icon: "assets/icons/x.svg",         color: "#000000",   dark: false },
-      { label: "YouTube — Musique", url: "https://youtube.com/@my2boug", icon: "assets/icons/youtube.svg",   color: "#FF0000",   dark: false },
-      { label: "TikTok",            url: "https://www.tiktok.com/@muzvn_off", icon: "assets/icons/tiktok.svg",    color: "#010101",   dark: false },
-      { label: "Facebook",          url: "https://www.facebook.com/share/1b3NYxn1qv/", icon: "assets/icons/facebook.svg",  color: "#1877F2",   dark: false },
-    ],
+/* ============================================================
+   CONFIG CTN MAFIA — ÉDITE ICI tous les textes et les liens.
+   Les [...] sont à compléter par Godson (bio, membres).
+   ============================================================ */
+window.CTN = {
+  brand: {
+    motto: "FOR MUSIC, FOR ART, FOR TALENT, WHO DIES IN OUR NEIGHBORHOOD · SINCE 2024 · REBIRTH IN MARCH 2026 · TO REACH THE WORLD",
+    since: "2024", rebirth: "MARCH 2026"
   },
-  ctn: {
-    name: "CTN MAFIA",
-    sub: "Label · マフィアへようこそ",
-    logo: "assets/photos/ctn-mafia-logo.png",
-    links: [
-      { label: "Instagram", url: "https://www.instagram.com/ctn.mafia", icon: "assets/icons/instagram.svg", color: IG_GRADIENT, dark: false },
-      { label: "Email",     url: "mailto:myofficielbooking@gmail.com", icon: "assets/icons/gmail.svg",     color: "#EA4335",   dark: false },
-      { label: "TikTok",    url: "https://www.tiktok.com/@m.y2boug", icon: "assets/icons/tiktok.svg",    color: "#010101",   dark: false },
-      { label: "YouTube",   url: "https://youtube.com/@my2boug", icon: "assets/icons/youtube.svg",   color: "#FF0000",   dark: false },
-      { label: "Facebook",  url: "https://www.facebook.com/share/18wzjNc52n/", icon: "assets/icons/facebook.svg",  color: "#1877F2",   dark: false },
+  hero: { accroche: "Le quartier a du talent. On le montre au monde." },
+  manifeste: {
+    titre: "Le code CTN",
+    lignes: [
+      "On n'est pas un label. On est une famille.",
+      "Née dans le quartier — là où trop de talents brillent une seconde, puis s'éteignent dans l'ombre.",
+      "CTN Mafia, c'est le serment : ne laisser personne mourir inconnu.",
+      "Pour la musique. Pour l'art. Pour le talent.",
+      "On prend ce que le monde n'a pas vu venir — et on le fait exploser."
     ],
+    punch: "FOR MUSIC. FOR ART. FOR TALENT."
   },
+  origine: {
+    intro: "Tout commence dans le quartier.",
+    etapes: [
+      { an: "2024", t: "La naissance", d: "Une bande, une certitude : le talent d'ici mérite mieux que l'ombre. CTN Mafia est née." },
+      { an: "Mars 2026", t: "La renaissance", d: "Plus soudés, plus affamés, plus carrés. On repart propre, version sérieuse : nouvelle identité, nouvelle ambition. Rebirth." },
+      { an: "Demain", t: "Le monde", d: "Du bloc à la planète. Ce qu'on bâtit ici, le monde entier va l'entendre." }
+    ],
+    punch: "Since 2024. To reach the world."
+  },
+  piliers: [
+    { cle: "MUSIC",  sur: "le cœur",     d: "Des sons bruts, sans filtre, qui sentent le vrai. On produit, on sort, on fait vibrer. La musique, c'est notre langue maternelle." },
+    { cle: "ART",    sur: "l'identité",  d: "Visuels, clips, pochettes, direction artistique : tout ce qui porte le nom CTN se reconnaît au premier regard. L'image fait partie du son." },
+    { cle: "TALENT", sur: "la mission",  d: "Trouver, révéler, élever. Le quartier déborde de talents que personne n'attend. Nous, on les attend." }
+  ],
+  collectif: {
+    titre: "La famille",
+    intro: "Derrière CTN Mafia, des têtes, pas des logos.",
+    membres: [
+      { nom: "Muzvn", role: "Fondateur & visage du collectif", bio: "[Artiste / rappeur / producteur — à préciser]. L'étincelle de CTN. [Bio courte : qui tu es, d'où tu viens, ce que tu portes.]", photo: "assets/img/muzvn.jpeg" },
+      { nom: "[Membre 2]", role: "[rôle]", bio: "[une ligne].", photo: "" },
+      { nom: "[Membre 3]", role: "[rôle]", bio: "[une ligne].", photo: "" }
+    ]
+  },
+  rejoindre: {
+    titre: "Tu as quelque chose à dire ?",
+    corps: "Tu rappes, tu produis, tu filmes, tu dessines, tu chantes, tu crées ? Le quartier est plein de talents que personne n'attend. Nous, si. CTN Mafia ouvre ses portes à ceux qui ont la rage et le don.",
+    cta: { label: "Montre-nous ce que tu as", url: "mailto:myofficielbooking@gmail.com" },
+    sous: "Pas de CV. Juste du talent."
+  },
+  marquee: "FOR MUSIC ★ FOR ART ★ FOR TALENT ★ CTN MAFIA ★ SINCE 2024 ★ TO REACH THE WORLD ★ ",
+  contactEmail: "myofficielbooking@gmail.com",
+  socials: {
+    ctn: [
+      { label: "Instagram", url: "https://www.instagram.com/ctn.mafia", icon: "instagram" },
+      { label: "TikTok",    url: "https://www.tiktok.com/@m.y2boug",     icon: "tiktok" },
+      { label: "YouTube",   url: "https://youtube.com/@my2boug",         icon: "youtube" },
+      { label: "Facebook",  url: "https://www.facebook.com/share/18wzjNc52n/", icon: "facebook" },
+      { label: "Email",     url: "mailto:myofficielbooking@gmail.com",   icon: "mail" }
+    ],
+    muzvn: [
+      { label: "Instagram", url: "https://www.instagram.com/iam_muzvn",  icon: "instagram" },
+      { label: "YouTube",   url: "https://youtube.com/@my2boug",         icon: "youtube" },
+      { label: "TikTok",    url: "https://www.tiktok.com/@muzvn_off",    icon: "tiktok" },
+      { label: "X",         url: "https://x.com/iammuzvn",               icon: "x" },
+      { label: "Snapchat",  url: "https://snapchat.com/t/3DsfG0nL",      icon: "snapchat" },
+      { label: "WhatsApp",  url: "https://wa.me/2290155377463",          icon: "whatsapp" },
+      { label: "Facebook",  url: "https://www.facebook.com/share/1b3NYxn1qv/", icon: "facebook" }
+    ]
+  }
 };
