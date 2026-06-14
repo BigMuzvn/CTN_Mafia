@@ -50,6 +50,12 @@
 - **4 ajouts de la revue Cowork intégrés à la spec** : (1) Open Graph/meta sociales + `og-cover.png` 1200×630 ; (2) repli mobile explicite de la section horizontale (→ pile verticale) + hero scrub simplifié (§8) ; (3) RGB split en **CSS léger** (pas de WebGL) + dégradation mobile (§8/§10) ; (4) préloader **timeout/skip** anti-blocage (§7). Numérotation de la spec mise à jour (15 sections).
 - **Spec validée par Godson** (conditionnée à l'intégration des 4 points, désormais faite) → **lancement de `writing-plans`** pour le plan d'implémentation.
 
+### 2026-06-14 — Plan d'implémentation écrit (Claude Code)
+- **Plan complet et commité** : `docs/superpowers/plans/2026-06-14-ctn-mafia-vitrine.md` — 31 tâches en 3 phases (Fondations → sections statiques → mouvement → responsive/a11y/perf/meta/déploiement), étapes bite-sized + vérifications (site statique animé, pas de framework de test).
+- Architecture : `index.html` + `assets/css/style.css` + `assets/js/app.js` (rendu data-driven) + `assets/js/config.js` (contenu éditable). Le code de mouvement s'appuie sur `docs/prototypes/motion-system-v2.html`.
+- **2 trous manuels assumés dans le plan** : 6 paths d'icônes (simpleicons.org, Task 15) + `og-cover.png` 1200×630 (Task 30).
+- **Prochaine étape** : choix du mode d'exécution (subagent-driven recommandé / inline) puis build tâche par tâche.
+
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
