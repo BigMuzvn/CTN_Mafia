@@ -56,6 +56,26 @@
 - **2 trous manuels assumés dans le plan** : 6 paths d'icônes (simpleicons.org, Task 15) + `og-cover.png` 1200×630 (Task 30).
 - **Prochaine étape** : choix du mode d'exécution (subagent-driven recommandé / inline) puis build tâche par tâche.
 
+### 2026-06-14 — Unité 1 : Fondations implémentées (Claude Code)
+- **Branche** : `feat/site-vitrine` (créée lors de cette session, à partir du plan commité).
+- **5 fichiers créés / mis à jour**, 5 commits :
+  - `index.html` (squelette complet : head, meta/OG, landmarks, CDN GSAP+ScrollTrigger+Lenis, scripts `defer`) — SHA `e3ecffa`
+  - `assets/js/config.js` (remplace l'ancienne config link-in-bio ; `window.CTN` avec textes + liens CTN) — SHA `fd8b9a2`
+  - `assets/css/style.css` (6 @font-face, tokens CSS, reset, base typographique, alternance `[data-bg]`) — SHA `97675c0`
+  - `assets/js/app.js` (bootstrap IIFE : map BG, `CTNrender`, dispatch des `renderX`, appel `CTNinitMotion` Phase 2) — SHA `7eca51c`
+  - `assets/img/favicon.svg` (emblème simplifié : vortex rouge, orbite marine, fond noir) — SHA `071b363`
+- **Vérifications** : chemins polices résolus (tous les `.ttf` présents), IDs de sections concordants entre HTML et `BG` map, palette conforme (`#ec1c24` / `#2c43a8` / `#070707` / `#ffffff`), chemins relatifs partout, aucun framework ajouté.
+- **Note** : `config.js` antérieur (ex-config link-in-bio, structure `CONFIG.godson/ctn`) **écrasé et remplacé** par `window.CTN` — ce fichier ne servait plus qu'à l'historique git.
+- **Prochaine étape** : Unité 2 — sections statiques (Tasks 5-16 du plan : emblème SVG, hero, manifeste, marquee, origine, piliers, collectif, rejoindre, réseaux, footer, sprite icônes).
+
+### 2026-06-14 — Unité 2 : Sections statiques implémentées (Claude Code, inline)
+- **Bascule en exécution inline** (les subagents tapaient la limite de session). Discipline gardée : relecture + vérifs à chaque unité, checkpoints de preview pour Godson.
+- **Unité 1 revue et validée** par Claude Code (relecture des 5 fichiers : conforme au plan, propre).
+- **Unité 2 commitée** (`7efb4f8`) : emblème SVG réutilisable (approche A), 10 rendus data-driven, **sprite d'icônes sociales avec les vrais tracés simple-icons** (instagram/tiktok/youtube/facebook/x/snapchat/whatsapp + mail), helper `fillSocials`, styles de toutes les sections + `reduced-motion` emblème.
+- **Vérifs** : `node --check` OK (app.js + config.js) ; script anti-`undefined` → **toutes les clés config utilisées par les rendus existent**.
+- **CHECKPOINT preview** proposé à Godson (`npx serve` → http://localhost:8000) : page statique complète et lisible (sans animation JS encore). Le mouvement vient aux unités 3-4.
+- **Prochaine étape** : Unité 3 — mouvement socle (Lenis, préloader timeout/skip, hero pin/scrub, fond morph, reveals).
+
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
