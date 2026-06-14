@@ -220,7 +220,8 @@
     const grain = document.querySelector(".grain"); if (grain) grain.style.display = "block";
 
     // Lenis smooth scroll
-    const lenis = new Lenis({ lerp: .12, wheelMultiplier: 1.2 });
+    const lenis = new Lenis({ lerp: .16, wheelMultiplier: 1.3 });
+    window.CTNlenis = lenis;                          // exposé pour la navigation du menu
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -345,11 +346,133 @@
     }
   };
 
+  /* ---- Menu de navigation (StaggeredMenu porté vanilla) ---- */
+  window.CTNinitMenu = ({ C }) => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const G = !!window.gsap && !reduce;
+    const nav = [
+      { label: "Home",    target: "#hero" },
+      { label: "About",   target: "#origine" },
+      { label: "Galerie", target: "#galerie" },
+      { label: "Contact", target: "#reseaux" }
+    ];
+    const socials = (C.socials && C.socials.ctn) || [];
+
+    const wrap = document.createElement("div");
+    wrap.className = "staggered-menu-wrapper";
+    wrap.dataset.position = "right";
+    wrap.style.setProperty("--sm-accent", "#ec1c24");
+    wrap.innerHTML = `
+      <div class="sm-prelayers" aria-hidden="true">
+        <div class="sm-prelayer" style="background:#2c43a8"></div>
+        <div class="sm-prelayer" style="background:#070707"></div>
+      </div>
+      <header class="staggered-menu-header">
+        <a class="sm-logo" href="#hero" data-target="#hero" aria-label="CTN Mafia — accueil">
+          <img src="assets/img/logo.svg" alt="CTN Mafia" class="sm-logo-img" draggable="false">
+        </a>
+        <button class="sm-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="staggered-menu-panel">
+          <span class="sm-toggle-textWrap" aria-hidden="true"><span class="sm-toggle-textInner"><span class="sm-toggle-line">Menu</span><span class="sm-toggle-line">Close</span></span></span>
+          <span class="sm-icon" aria-hidden="true"><span class="sm-icon-line"></span><span class="sm-icon-line sm-icon-line-v"></span></span>
+        </button>
+      </header>
+      <aside id="staggered-menu-panel" class="staggered-menu-panel" aria-hidden="true" inert>
+        <nav class="sm-panel-inner" aria-label="Navigation principale">
+          <ul class="sm-panel-list" role="list" data-numbering>
+            ${nav.map(it => `<li class="sm-panel-itemWrap"><a class="sm-panel-item" href="${it.target}" data-target="${it.target}"><span class="sm-panel-itemLabel">${it.label}</span></a></li>`).join("")}
+          </ul>
+          <div class="sm-socials">
+            <h3 class="sm-socials-title">Réseaux</h3>
+            <ul class="sm-socials-list" role="list">
+              ${socials.map(s => `<li><a class="sm-socials-link" href="${s.url}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}
+            </ul>
+          </div>
+        </nav>
+      </aside>`;
+    document.body.appendChild(wrap);
+
+    const panel = wrap.querySelector(".staggered-menu-panel");
+    const prelayers = [...wrap.querySelectorAll(".sm-prelayer")];
+    const toggle = wrap.querySelector(".sm-toggle");
+    const icon = wrap.querySelector(".sm-icon");
+    const textInner = wrap.querySelector(".sm-toggle-textInner");
+    const items = [...wrap.querySelectorAll(".sm-panel-itemLabel")];
+    const numbers = [...wrap.querySelectorAll(".sm-panel-list[data-numbering] .sm-panel-item")];
+    const socialLinks = [...wrap.querySelectorAll(".sm-socials-link")];
+    let isOpen = false;
+
+    if (G) {
+      gsap.set([panel, ...prelayers], { xPercent: 100 });
+      gsap.set(items, { yPercent: 140, rotate: 8 });
+      gsap.set(numbers, { "--sm-num-opacity": 0 });
+      gsap.set(socialLinks, { y: 20, opacity: 0 });
+    }
+
+    const openMenu = () => {
+      if (isOpen) return; isOpen = true;
+      wrap.dataset.open = ""; panel.removeAttribute("inert"); panel.setAttribute("aria-hidden", "false");
+      toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Fermer le menu");
+      if (G) {
+        gsap.killTweensOf([panel, ...prelayers, ...items, ...numbers, ...socialLinks, icon, textInner]);
+        const tl = gsap.timeline();
+        prelayers.forEach((el, i) => tl.fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: .5, ease: "power4.out" }, i * .07));
+        tl.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: .65, ease: "power4.out" }, prelayers.length * .07);
+        tl.fromTo(items, { yPercent: 140, rotate: 8 }, { yPercent: 0, rotate: 0, duration: .9, ease: "power4.out", stagger: .08 }, "-=.4");
+        tl.fromTo(numbers, { "--sm-num-opacity": 0 }, { "--sm-num-opacity": 1, duration: .6, stagger: .06 }, "<+.1");
+        tl.fromTo(socialLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .06 }, "<");
+        gsap.to(icon, { rotate: 225, duration: .7, ease: "power4.out" });
+        gsap.to(textInner, { yPercent: -50, duration: .5, ease: "power3.out" });
+      } else {
+        panel.style.transform = "translateX(0)"; prelayers.forEach(el => el.style.transform = "translateX(0)");
+        icon.style.transform = "rotate(45deg)"; textInner.style.transform = "translateY(-50%)";
+      }
+    };
+    const closeMenu = () => {
+      if (!isOpen) return; isOpen = false;
+      delete wrap.dataset.open; panel.setAttribute("inert", ""); panel.setAttribute("aria-hidden", "true");
+      toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Ouvrir le menu");
+      if (G) {
+        gsap.killTweensOf([panel, ...prelayers, icon, textInner]);
+        gsap.to([...prelayers, panel], { xPercent: 100, duration: .35, ease: "power3.in", onComplete: () => {
+          gsap.set(items, { yPercent: 140, rotate: 8 }); gsap.set(numbers, { "--sm-num-opacity": 0 }); gsap.set(socialLinks, { y: 20, opacity: 0 });
+        }});
+        gsap.to(icon, { rotate: 0, duration: .35, ease: "power3.inOut" });
+        gsap.to(textInner, { yPercent: 0, duration: .4, ease: "power3.out" });
+      } else {
+        panel.style.transform = "translateX(100%)"; prelayers.forEach(el => el.style.transform = "translateX(100%)");
+        icon.style.transform = ""; textInner.style.transform = "";
+      }
+    };
+
+    toggle.addEventListener("click", () => isOpen ? closeMenu() : openMenu());
+
+    // navigation one-page : Lenis si dispo, sinon scroll natif
+    const go = target => {
+      const el = document.querySelector(target); if (!el) return;
+      closeMenu();
+      setTimeout(() => {
+        if (window.CTNlenis) window.CTNlenis.scrollTo(el, { offset: 0 });
+        else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      }, G ? 260 : 0);
+    };
+    wrap.querySelectorAll("[data-target]").forEach(a =>
+      a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.target); }));
+
+    // fermeture : clic à l'extérieur + Échap
+    document.addEventListener("mousedown", e => {
+      if (isOpen && !panel.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && isOpen) { closeMenu(); toggle.focus(); }
+    });
+  };
+
   /* ---- Boot ---- */
   document.addEventListener("DOMContentLoaded", () => {
     injectSprite();
     [ "Hero","Manifeste","Marquee","Origine","Piliers","PiliersDetail","Collectif","Galerie","Rejoindre","Reseaux","Footer" ]
       .forEach(name => { try { R["render"+name] && R["render"+name]({ C, $, el, esc }); } catch (e) { console.error("render", name, e); } });
     window.CTNinitMotion && window.CTNinitMotion({ C, $ }); // Phase 2
+    window.CTNinitMenu && window.CTNinitMenu({ C });        // menu (toujours, même reduced-motion)
   });
 })();
