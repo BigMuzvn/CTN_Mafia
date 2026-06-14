@@ -82,6 +82,12 @@
 - **Garde-fous** : `prefers-reduced-motion` coupe tout (preloader/wipe/sweep/cursor/grain `display:none`, marquee statique, curseur natif) ; si GSAP absent → page statique lisible (préloader masqué) ; curseur custom désactivé sur tactile/pointeur grossier ; effets lourds (horizontal, RGB) **desktop pointeur fin** uniquement.
 - **Vérifs** : `node --check` OK ; garde-fous présents (grep). Rendu visuel = **CHECKPOINT** chez Godson.
 - **Prochaine étape** : retours détaillés de Godson, puis Unité 5 (responsive + a11y) et Unité 6 (perf vidéo + Open Graph + déploiement GitHub Pages).
+
+### 2026-06-14 — 3 correctifs Godson réglés (Claude Code) — commit `76db1a9`
+1. **Scroll bloqué ~2 s** : cause = `lenis.start()` appelé à la **fin** de l'intro → scroll verrouillé pendant toute l'animation. Fix = `lenis.start()` dès le **début** de la révélation. (+ Lenis déjà resserré : lerp .12, wheelMultiplier 1.2 ; tickers gatés à la visibilité — commit `73e4231`.)
+2. **Couleurs fond/texte désynchro (illisible)** : cause = le **morph global `.bg-layer`** se décalait des couleurs de texte par section. Fix = **sections en fonds opaques** (chaque section porte son fond + sa couleur → toujours synchro/lisible) ; **morph supprimé** (priorité à la lisibilité, règle de Godson). ⚠️ À confirmer avec Godson : OK l'alternation propre, ou il veut qu'on réintroduise un morph *lisible* plus tard ?
+3. **Hero décalé à gauche** : fix = `.hero-accroche` `margin auto` + `.hero-inner` centré + **reset de la parallaxe** emblème au `mouseleave` (plus de décalage résiduel après aller-retour de scroll).
+- `prefers-reduced-motion` conservé. Vérifs : `node --check` OK, aucune référence orpheline.
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -136,6 +142,16 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — 3 CORRECTIFS demandés par Godson (à régler proprement avant la suite)**
+
+Bugs à corriger proprement (pas urgents mais **importants** — rendu nickel attendu). Tous **reproductibles dans le navigateur**, pas besoin de captures.
+
+1. **Scroll qui lag (priorité Godson).** À la molette, **2-3 s de latence** avant que le scroll réagisse — pas fluide, on dirait un bug. *Attendu* : scroll fluide et réactif. *Pistes* : réglage **Lenis** (lerp trop bas ? Task 17), travail trop lourd par frame qui bloque le thread (grain / RGB split / multiples ScrollTriggers / `lagSmoothing`), et vérifier que `lenis.start()` est bien rappelé après le préloader. *Repro* : scroller la page, observer la latence.
+2. **Couleurs fond/texte qui s'inversent → texte illisible.** Règle : fond blanc → texte noir, fond noir → texte blanc. Par moments **au scroll ça s'inverse** (clair sur clair / sombre sur sombre) → illisible. *Attendu* : texte toujours lisible, synchro parfaite avec le fond **même pendant la transition**. *Piste* : désynchro entre le fond qui morphe (`.bg-layer`, Task 20) et la couleur de texte par section (`[data-bg]`) ; revoir la logique `onToggle` pour que **fond et texte basculent ensemble**. *Repro* : scroller lentement entre deux sections et observer les bascules.
+3. **Hero mal centré (surtout après scroll).** L'accroche « Le quartier a du talent. On le montre au monde. » est décalée à gauche ; et après **scroll jusqu'en bas puis retour en haut**, tout le hero est nettement décalé à gauche. *Attendu* : hero parfaitement centré au repos **et au retour** après un aller-retour de scroll. *Piste* : la parallaxe souris (Task 19) laisse un `x/y` résiduel sur `.hero-emblem` qui ne se réinitialise pas ; vérifier aussi le centrage CSS de `.hero-accroche` (margin auto / `text-align`). *Repro* : scroller en bas, revenir en haut, observer le décalage.
+
+**Consignes** : corriger proprement (pas de rustine), **tester chaque fix dans le navigateur** (dont le cas scroll bas→haut pour le hero), garder **`prefers-reduced-motion`** OK. On **répare** sans retirer la charte ni les effets validés.
 
 **Note du 2026-06-14 — RAPPEL fin de projet : backup Drive (Claude Cowork)**
 
