@@ -88,6 +88,14 @@
 2. **Couleurs fond/texte désynchro (illisible)** : cause = le **morph global `.bg-layer`** se décalait des couleurs de texte par section. Fix = **sections en fonds opaques** (chaque section porte son fond + sa couleur → toujours synchro/lisible) ; **morph supprimé** (priorité à la lisibilité, règle de Godson). ⚠️ À confirmer avec Godson : OK l'alternation propre, ou il veut qu'on réintroduise un morph *lisible* plus tard ?
 3. **Hero décalé à gauche** : fix = `.hero-accroche` `margin auto` + `.hero-inner` centré + **reset de la parallaxe** emblème au `mouseleave` (plus de décalage résiduel après aller-retour de scroll).
 - `prefers-reduced-motion` conservé. Vérifs : `node --check` OK, aucune référence orpheline.
+
+### 2026-06-14 — Menu nav + Galerie + scroll + fondu (Claude Code)
+- **Galerie** (`144afc0`) : section `#galerie` après Le Collectif (cible du menu), bloc `galerie` éditable dans `config.js`, teaser « Bientôt / COMING SOON » à la charte, alternance des fonds réajustée (galerie paper, rejoindre ink, reseaux paper).
+- **Menu de navigation** (`8cf4087`) : **StaggeredMenu porté en vanilla + GSAP** (pas de React). Logo CTN (→#hero) à gauche + bouton **Menu/Close** à droite ; panneau qui slide depuis la droite, **prelayers marine+noir** staggerés, items en stagger + numérotation, **morph icône +/×**, cycle texte Menu↔Close, socials CTN. **Charte CTN** (rouge/marine/noir/blanc, `logo.svg`, Archivo Black). Nav **one-page** : `lenis.scrollTo` (fallback `scrollIntoView`), fermeture clic-extérieur + Échap. **a11y** : `aria-expanded/controls/hidden`, `inert` hors-écran, focus visible, cibles ≥ 44px. **reduced-motion / pas de GSAP** : ouverture/fermeture instantanée. Z-index sous le curseur custom, au-dessus du grain. `window.CTNlenis` exposé.
+- **#1 Scroll plus réactif** : Lenis resserré (`lerp .16`, `wheelMultiplier 1.3`).
+- **#2 Fondu des fonds réintroduit, LISIBLE** (`eaa1258`) : chaque section adjacente de couleur opposée reçoit un **dégradé en haut** (depuis la couleur précédente), **confiné à la zone de padding** → le texte est toujours sur la couleur pleine, **aucune inversion**. Pur CSS (reduced-motion safe), pas de morph animé global (plus de désync).
+- Vérifs : `node --check` OK à chaque étape. **CHECKPOINT** : Godson teste menu (ouverture/nav/fermeture/clavier), galerie, scroll, fondu.
+- **Reste** : Unité 5 (responsive + a11y finale) puis Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -142,6 +150,17 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — Menu de navigation + 2 ajustements (brief envoyé à Claude Code par Godson) (Claude Cowork)**
+
+*Trace du brief que Godson envoie directement en session (avec la source React du StaggeredMenu en pièce jointe).*
+
+1. **Scroll** (conditionnel) : réduire la latence ressentie (Lenis plus réactif) **si** ça ne casse pas les scrubs/animations ; sinon garder l'actuel.
+2. **Fondu des fonds** (conditionnel) : **remettre le cross-fade** entre couleurs de fond **sans** le bug d'inversion (fond ↔ texte toujours synchro et lisibles pendant toute la transition) ; si pas faisable proprement → garder le statique actuel (lisibilité prime).
+3. **Menu (hero, one-page)** : logo CTN + bouton Menu → panneau animé. 4 entrées qui scrollent via **`lenis.scrollTo`** (pas d'ancre native) : Home→`#hero`, About→`#origine`, Galerie→`#galerie`, Contact→`#reseaux`. Animation = **StaggeredMenu (React Bits)** à **PORTER en vanilla + GSAP** (pas de React dans ce projet) : garder le CSS + le comportement (slide, prelayers décalés, stagger, morph Menu↔Close), recoder la logique. **Thème charte CTN** (rouge `#ec1c24` / marine `#2c43a8` / noir `#070707` / blanc ; logo `assets/img/logo.svg`). a11y + `prefers-reduced-motion` (ouverture sans gros stagger) + cibles ≥ 44px ; menu au-dessus de tout sans casser curseur custom/grain.
+4. **Nouvelle section `#galerie`** placeholder « Bientôt / Coming soon » (cible du menu), placée dans le flux (ex. après Le Collectif), dans l'alternance noir/blanc, bloc `galerie` éditable dans `config.js`, à remplir plus tard.
+
+Proprement, **testé navigateur**, charte + effets validés intacts, `NOTES.md` tenu à jour.
 
 **Note du 2026-06-14 — 3 CORRECTIFS demandés par Godson (à régler proprement avant la suite)**
 
