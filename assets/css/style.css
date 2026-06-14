@@ -41,6 +41,10 @@ a{color:inherit;text-decoration:none}
 .section{position:relative;padding:clamp(4rem,12vh,9rem) var(--pad)}
 .section[data-bg="paper"]{background:var(--paper);color:var(--ink)}
 .section[data-bg="ink"]{background:var(--ink);color:var(--paper)}
+/* fondu lisible : dégradé en haut depuis la couleur de la section précédente,
+   confiné à la zone de padding (le texte reste TOUJOURS sur la couleur pleine) */
+.section.has-fade::before{content:"";position:absolute;top:0;left:0;right:0;height:clamp(4rem,12vh,9rem);background:linear-gradient(var(--fade-from,transparent),transparent);pointer-events:none;z-index:0}
+.section.has-fade > *{position:relative;z-index:1}
 .wrap{max-width:var(--maxw);margin-inline:auto}
 
 /* type scale utilitaire */

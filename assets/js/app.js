@@ -53,6 +53,17 @@
   const BG = { hero:"ink", manifeste:"paper", origine:"ink", piliers:"ink", "piliers-detail":"paper", collectif:"ink", galerie:"paper", rejoindre:"ink", reseaux:"paper" };
   Object.entries(BG).forEach(([id, bg]) => { const n = document.getElementById(id); if (n) n.dataset.bg = bg; });
 
+  // Fondu lisible entre deux sections ADJACENTES de couleur opposée (dégradé en haut).
+  // Confiné au padding => le texte reste toujours sur la couleur pleine (zéro inversion).
+  const FADECOL = { ink: "#070707", paper: "#ffffff" };
+  document.querySelectorAll("main .section[data-bg]").forEach(sec => {
+    const prev = sec.previousElementSibling;
+    if (prev && prev.classList.contains("section") && prev.dataset.bg && prev.dataset.bg !== sec.dataset.bg) {
+      sec.style.setProperty("--fade-from", FADECOL[prev.dataset.bg]);
+      sec.classList.add("has-fade");
+    }
+  });
+
   /* ---- Rendus de section ---- */
   const R = window.CTNrender = {};
 
