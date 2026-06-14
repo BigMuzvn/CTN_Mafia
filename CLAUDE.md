@@ -15,6 +15,15 @@ Site web **one-page** servant de **vitrine / univers** pour la **CTN Mafia** —
 - **GSAP + ScrollTrigger** (timelines, animations au scroll) + **Lenis** (smooth scroll). Ce sont des libs **légères**, justifiées par l'ambition d'animation — c'est la seule entorse au « pas de librairie ».
 - Chargées via CDN (cdnjs / jsdelivr / unpkg).
 
+## Skills de design (Claude Code)
+Plusieurs skills de design sont installées en global. **Pour CE projet, n'utiliser que :**
+- **`design-taste-frontend`** (skill principale) — craft frontend + anti-« slop », et surtout ses **squelettes GSAP**. Pousser ses dials : **`MOTION_INTENSITY` au max** (site full-animation), `DESIGN_VARIANCE` élevé, `VISUAL_DENSITY` selon la section.
+- **`emil-design-eng`** (Emil Kowalski) — **craft des animations/interactions** : timing, easing, les détails qui font la différence.
+
+**Ignorer les autres skills de design** (`frontend-design`, `ui-ux-pro-max`, `impeccable`, etc.) sur ce projet — pour éviter les consignes contradictoires.
+
+Ces skills servent **uniquement la qualité d'exécution**. En cas de conflit avec la charte CTN (palette, Archivo Black, emblème, liste d'effets verrouillée dans `docs/prototypes/`), **la charte CTN prime**. Au moindre doute → demander à Godson.
+
 ## Structure cible (vitrine épurée au départ, on enrichit ensuite)
 1. **Hero** — emblème animé + logo + devise + indice de scroll.
 2. **Manifeste / Univers** — qui est la CTN Mafia, l'esprit, en quelques lignes (storytelling).

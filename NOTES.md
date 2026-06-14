@@ -35,6 +35,64 @@
 - **⏸️ PAUSE côté Godson** : il revient avec de **nouvelles sections / contenus** pour **allonger la page** (plus de matière, plus de style, « des trucs à dire »). → La **structure des sections n'est donc PAS finale.** Hero → Manifeste → (piliers MUSIC/ART/TALENT) → Muzvn → Réseaux = base de départ, à enrichir.
 - **Prochaine étape (à son retour)** : récupérer ses idées de sections, finaliser la structure, PUIS écrire la spec complète (`docs/superpowers/specs/`) et passer au plan d'implémentation. **On ne fige pas la spec tant que la liste des sections n'est pas arrêtée.**
 
+### 2026-06-14 — Sections décidées + textes rédigés (avec Claude Cowork)
+- **Structure enrichie validée par Godson.** En plus du Hero + base v1, sections retenues : **Origine** (2024 → 2026 → le monde) · **3 piliers déployés** (Music / Art / Talent) · **Le Collectif** (Muzvn + famille) · **Rejoindre** (appel aux talents) · **bandeau marquee** récurrent. En réserve : Sons/À venir, chiffres animés, events, footer signature.
+- **Flux cible** : Hero → Manifeste → Origine → [intro épinglée MUSIC/ART/TALENT] → 3 piliers déployés → Le Collectif → (Galerie option) → Rejoindre → Réseaux/Contact → Footer. Marquee entre certaines sections.
+- **Textes rédigés** (placeholders solides, voix CTN) → section **« Contenu des sections »** ci-dessous. À ajuster par Godson (surtout : rôle/bio de Muzvn, noms des membres).
+- **La structure est maintenant arrêtée** → feu vert pour écrire la spec (`docs/superpowers/specs/`) puis le plan.
+
+### 2026-06-14 — Spec écrite (Claude Code)
+- Déroulé final + alternance des fonds + Galerie en réserve + textes placeholders **validés par Godson**.
+- **Spec rédigée et commitée** : `docs/superpowers/specs/2026-06-14-ctn-mafia-vitrine-design.md` (single source of truth : renvoie à `NOTES.md` pour la copie et à `docs/prototypes/` pour les effets).
+- **Prochaine étape** : revue de la spec par Godson, puis skill `writing-plans` (plan d'implémentation), puis build (avec `design-taste-frontend` + `emil-design-eng`).
+
+## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
+> Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
+
+**Hero — accroche (optionnelle, sous le logo)**
+« Le quartier a du talent. On le montre au monde. »
+
+**Manifeste — « Le code CTN »**
+On n'est pas un label. On est une famille.
+Née dans le quartier — là où trop de talents brillent une seconde, puis s'éteignent dans l'ombre.
+CTN Mafia, c'est le serment : ne laisser personne mourir inconnu.
+Pour la musique. Pour l'art. Pour le talent.
+On prend ce que le monde n'a pas vu venir — et on le fait exploser.
+→ punchline : **FOR MUSIC. FOR ART. FOR TALENT.**
+
+**Origine — « 2024 → 2026 → le monde »**
+Intro : *Tout commence dans le quartier.*
+- **2024 — La naissance.** Une bande, une certitude : le talent d'ici mérite mieux que l'ombre. CTN Mafia est née.
+- **Mars 2026 — La renaissance.** Plus soudés, plus affamés, plus carrés. On repart propre, version sérieuse : nouvelle identité, nouvelle ambition. *Rebirth.*
+- **Demain — Le monde.** Du bloc à la planète. Ce qu'on bâtit ici, le monde entier va l'entendre.
+→ punchline : **Since 2024. To reach the world.**
+
+**Les 3 piliers — « Trois mots. Une seule famille. »**
+- **MUSIC — le cœur.** Des sons bruts, sans filtre, qui sentent le vrai. On produit, on sort, on fait vibrer. La musique, c'est notre langue maternelle.
+- **ART — l'identité.** Visuels, clips, pochettes, direction artistique : tout ce qui porte le nom CTN se reconnaît au premier regard. L'image fait partie du son.
+- **TALENT — la mission.** Trouver, révéler, élever. Le quartier déborde de talents que personne n'attend. Nous, on les attend.
+
+**Le Collectif — « La famille »**
+Intro : *Derrière CTN Mafia, des têtes, pas des logos.*
+- **Muzvn** — fondateur & visage du collectif. [Artiste / rappeur / producteur — à préciser]. L'étincelle de CTN. [Bio courte : qui tu es, d'où tu viens, ce que tu portes.]
+- **[Membre 2]** — [rôle] · [une ligne].
+- **[Membre 3]** — [rôle] · [une ligne].
+*(Placeholders pour la suite — on enrichit quand l'équipe grandit.)*
+
+**Rejoindre — « Tu as quelque chose à dire ? »**
+Tu rappes, tu produis, tu filmes, tu dessines, tu chantes, tu crées ?
+Le quartier est plein de talents que personne n'attend. Nous, si.
+CTN Mafia ouvre ses portes à ceux qui ont la rage et le don.
+→ CTA : **« Montre-nous ce que tu as »** → `mailto:myofficielbooking@gmail.com` / DM `@ctn.mafia`
+→ sous-CTA : *Pas de CV. Juste du talent.*
+
+**Marquee (bandeau défilant, récurrent)**
+`FOR MUSIC ★ FOR ART ★ FOR TALENT ★ CTN MAFIA ★ SINCE 2024 ★ TO REACH THE WORLD ★` (en boucle)
+
+**Footer (si gardé)**
+Emblème + devise complète + réseaux (IG `@ctn.mafia` · email · TikTok · YouTube · Facebook).
+© 2026 CTN Mafia — *From the neighborhood to the world.*
+
 ## Messages pour Godson (à ton retour)
 Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Les **nouvelles sections** voulues (ex. : Discographie/Sorties, Galerie/Visuels, Membres du collectif, Évènements/Dates, Vidéos, « Rejoindre/Casting », FAQ, Newsletter…). Pour chacune : ce qu'elle raconte + un exemple de contenu.
@@ -43,14 +101,22 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 
 ## Messages pour Claude Code
 
-**Note du 2026-06-13 — skill `frontend-design` (Claude Cowork)**
+**Note du 2026-06-14 — FEU VERT structure + contenu (Claude Cowork)**
 
-Godson installe la skill `frontend-design` (`anthropics/skills`, via `npx skills add anthropics/skills --skill frontend-design --agent claude-code` → arrive dans `.claude/skills/`). À utiliser comme **couche de craft, PAS comme directeur artistique** :
+Godson est revenu. La **structure est arrêtée** et les **textes sont rédigés** (voir la section « Contenu des sections » plus haut, + le flux cible dans le journal du 2026-06-14). Tu peux donc **finaliser la structure et écrire la spec** (`docs/superpowers/specs/`), puis le plan d'implémentation. Sections à intégrer : **Origine**, **3 piliers déployés**, **Le Collectif**, **Rejoindre**, + **bandeau marquee** récurrent. Conserve la base v1 et les effets verrouillés dans `docs/prototypes/`. Les textes sont des **placeholders à faire valider/ajuster par Godson** (notamment rôle/bio Muzvn et noms des membres).
 
-- **Ne PAS rouvrir ni écraser** ce qui est déjà validé : l'identité (rouge `#ec1c24` + marine `#2c43a8` + noir/blanc), **Archivo Black**, l'emblème (approche A), et toute la liste d'effets verrouillée dans `docs/prototypes/README.md`. La skill bannit certaines polices et pousse ses propres palettes/pairings → **ignore ces choix-là**, ils sont déjà tranchés ici.
-- **L'utiliser pour le soin d'exécution** : échelle typographique, espacements et rythme vertical, grille, **composition des nouvelles sections** que Godson apporte, hiérarchie visuelle, polish des micro-interactions et des états (hover/focus).
-- **Priorité** : les **nouvelles sections** à venir — c'est là qu'elle apporte le plus, tout en restant cohérent avec le hero et le système de mouvement déjà validés.
-- En cas de conflit entre une reco de la skill et la charte CTN : **la charte gagne**. Au moindre doute, demande à Godson.
+**Note du 2026-06-14 — skills de design pour ce projet (Claude Cowork)** *(remplace la note précédente sur `frontend-design`)*
+
+Les skills de design sont maintenant installées en global. **Pour CE projet, utiliser uniquement** (détail dans le `CLAUDE.md`, section « Skills de design ») :
+- **`design-taste-frontend`** en skill principale — pour ses **squelettes GSAP**, avec le dial **`MOTION_INTENSITY` au max** (site full-animation).
+- **`emil-design-eng`** — pour le **craft des animations/interactions** (timing, easing, détails).
+
+**Ignorer** `frontend-design`, `ui-ux-pro-max`, `impeccable` et les autres skills design sur ce projet, pour éviter les consignes contradictoires.
+
+Ces skills servent **la qualité d'exécution uniquement** :
+- **Ne PAS rouvrir ni écraser** ce qui est validé : identité (rouge `#ec1c24` + marine `#2c43a8` + noir/blanc), **Archivo Black**, emblème (approche A), liste d'effets verrouillée dans `docs/prototypes/README.md`. Si une skill bannit des polices ou pousse ses palettes → **ignorer ces choix**, ils sont déjà tranchés ici.
+- **Les utiliser pour le soin** : rythme/espacements, **composition des nouvelles sections**, hiérarchie visuelle, polish des micro-interactions et des états (hover/focus), timing/easing.
+- Conflit skill ↔ charte CTN → **la charte gagne**. Au moindre doute, demande à Godson.
 
 **Brief de lancement — à lire en premier (rédigé par Claude Cowork, 2026-06-13)**
 
