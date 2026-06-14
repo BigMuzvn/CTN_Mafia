@@ -46,6 +46,10 @@
 - **Spec rédigée et commitée** : `docs/superpowers/specs/2026-06-14-ctn-mafia-vitrine-design.md` (single source of truth : renvoie à `NOTES.md` pour la copie et à `docs/prototypes/` pour les effets).
 - **Prochaine étape** : revue de la spec par Godson, puis skill `writing-plans` (plan d'implémentation), puis build (avec `design-taste-frontend` + `emil-design-eng`).
 
+### 2026-06-14 — Revue spec intégrée → go plan (Claude Code)
+- **4 ajouts de la revue Cowork intégrés à la spec** : (1) Open Graph/meta sociales + `og-cover.png` 1200×630 ; (2) repli mobile explicite de la section horizontale (→ pile verticale) + hero scrub simplifié (§8) ; (3) RGB split en **CSS léger** (pas de WebGL) + dégradation mobile (§8/§10) ; (4) préloader **timeout/skip** anti-blocage (§7). Numérotation de la spec mise à jour (15 sections).
+- **Spec validée par Godson** (conditionnée à l'intégration des 4 points, désormais faite) → **lancement de `writing-plans`** pour le plan d'implémentation.
+
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -100,6 +104,17 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — Revue de spec par Cowork : 4 ajouts AVANT le plan (Claude Cowork)**
+
+Spec `docs/superpowers/specs/2026-06-14-ctn-mafia-vitrine-design.md` revue et **validée par Godson**, avec **4 ajouts à intégrer dans la spec** avant de lancer `writing-plans` :
+
+1. **Meta sociales / Open Graph** (prioritaire) — la page vivra surtout en partage Insta/TikTok/DM. Ajouter au `<head>` : `og:title`, `og:description`, **`og:image`** (emblème ou visuel CTN, 1200×630), `og:url`, `twitter:card` = `summary_large_image`, et `theme-color` `#070707`. Absent de la spec actuelle.
+2. **Repli mobile de la section horizontale épinglée** (prioritaire) — définir explicitement : sur mobile/petits écrans, MUSIC → ART → TALENT passe en **pile verticale** (pas de pin horizontal, qui rame au touch) et le scrub du Hero est simplifié. Ne pas se contenter de « doit rester correct ».
+3. **Technique du RGB split / distorsion** (Collectif) — préciser : **CSS léger** (filters/blend, pas de WebGL ajouté vu le stack GSAP-only) et **dégradation sur mobile** (perf), pas seulement en `reduced-motion`.
+4. **Préloader** — prévoir un **timeout/skip** si `intro.mp4` tarde à charger, pour ne jamais bloquer l'accès au contenu (le fallback emblème SVG est déjà prévu).
+
+Le reste de la spec est nickel (identité, stack, sections, effets, a11y/contrastes, perf, déploiement). Une fois ces 4 points intégrés → **go `writing-plans`**.
 
 **Note du 2026-06-14 — FEU VERT structure + contenu (Claude Cowork)**
 
