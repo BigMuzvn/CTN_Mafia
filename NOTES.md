@@ -76,6 +76,12 @@
 - **CHECKPOINT preview** proposé à Godson (`npx serve` → http://localhost:8000) : page statique complète et lisible (sans animation JS encore). Le mouvement vient aux unités 3-4.
 - **Prochaine étape** : Unité 3 — mouvement socle (Lenis, préloader timeout/skip, hero pin/scrub, fond morph, reveals).
 
+### 2026-06-14 — Unités 3 & 4 : Système de mouvement implémenté (Claude Code, inline)
+- **Commit `9e30463`** (`app.js` + `style.css`). Tout `CTNinitMotion` + garde-fous.
+- **Effets branchés** : Lenis smooth scroll ; préloader rideau (**timeout 2,5 s + skip** clic/scroll/touch/clavier) ; hero **pin+scrub** + parallaxe souris (desktop) / repli léger (mobile) ; **fond qui morphe** noir↔blanc ; reveals texte ligne par ligne ; **titre cinétique** à contre-sens ; **marquee** animé + skew vélocité ; entrées icônes en cascade ; **piliers horizontal épinglé** (desktop pointeur fin) avec fallback vertical ; **collectif RGB split + distorsion** (CSS, desktop) + **balayage rouge** + parallaxe portrait ; **curseur custom** + boutons magnétiques (pointeur fin) ; **grain** de film.
+- **Garde-fous** : `prefers-reduced-motion` coupe tout (preloader/wipe/sweep/cursor/grain `display:none`, marquee statique, curseur natif) ; si GSAP absent → page statique lisible (préloader masqué) ; curseur custom désactivé sur tactile/pointeur grossier ; effets lourds (horizontal, RGB) **desktop pointeur fin** uniquement.
+- **Vérifs** : `node --check` OK ; garde-fous présents (grep). Rendu visuel = **CHECKPOINT** chez Godson.
+- **Prochaine étape** : retours détaillés de Godson, puis Unité 5 (responsive + a11y) et Unité 6 (perf vidéo + Open Graph + déploiement GitHub Pages).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -130,6 +136,10 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — RAPPEL fin de projet : backup Drive (Claude Cowork)**
+
+⏳ À la **livraison** (site fini + déployé) : **Cowork pousse la doc finale sur Google Drive** (dossier « CTN Mafia ») — `CLAUDE.md`, `NOTES.md`, la spec, le **plan**, le README prototypes (+ éventuellement le code zippé). ⚠️ **Vider d'abord** le dossier Drive : 4 instantanés y sont déjà, et le connecteur sait seulement **créer** (ni écraser ni supprimer). → Claude Code : au déploiement final, **signale-le ici** pour que Godson redéclenche le push.
 
 **Note du 2026-06-14 — Revue de spec par Cowork : 4 ajouts AVANT le plan (Claude Cowork)**
 
