@@ -50,7 +50,7 @@
   };
 
   /* ---- Alternance des fonds (noir/blanc) — suit le flux de la spec §6 ---- */
-  const BG = { hero:"ink", manifeste:"paper", origine:"ink", piliers:"ink", "piliers-detail":"paper", collectif:"ink", rejoindre:"paper", reseaux:"ink" };
+  const BG = { hero:"ink", manifeste:"paper", origine:"ink", piliers:"ink", "piliers-detail":"paper", collectif:"ink", galerie:"paper", rejoindre:"ink", reseaux:"paper" };
   Object.entries(BG).forEach(([id, bg]) => { const n = document.getElementById(id); if (n) n.dataset.bg = bg; });
 
   /* ---- Rendus de section ---- */
@@ -163,6 +163,21 @@
         <p class="rej-corps">${C.rejoindre.corps}</p>
         <a class="btn-magnet" href="${C.rejoindre.cta.url}">${C.rejoindre.cta.label}</a>
         <p class="rej-sous">${C.rejoindre.sous}</p>
+      </div>`;
+  };
+
+  R.renderGalerie = ({ C, $ }) => {
+    const g = C.galerie;
+    $("#galerie").innerHTML = `
+      <div class="wrap galerie-inner">
+        <p class="kicker">${g.titre}</p>
+        <h2 class="h-display gal-teaser">${g.teaser}</h2>
+        <p class="gal-sub">${g.sous}</p>
+        <div class="gal-grid">
+          ${(g.items && g.items.length
+            ? g.items.map(it => `<figure class="gal-item"><img src="${it.src}" alt="${esc(it.alt || "")}" loading="lazy"></figure>`).join("")
+            : `<div class="gal-soon" aria-hidden="true"><span>COMING SOON</span></div>`)}
+        </div>
       </div>`;
   };
 
@@ -333,7 +348,7 @@
   /* ---- Boot ---- */
   document.addEventListener("DOMContentLoaded", () => {
     injectSprite();
-    [ "Hero","Manifeste","Marquee","Origine","Piliers","PiliersDetail","Collectif","Rejoindre","Reseaux","Footer" ]
+    [ "Hero","Manifeste","Marquee","Origine","Piliers","PiliersDetail","Collectif","Galerie","Rejoindre","Reseaux","Footer" ]
       .forEach(name => { try { R["render"+name] && R["render"+name]({ C, $, el, esc }); } catch (e) { console.error("render", name, e); } });
     window.CTNinitMotion && window.CTNinitMotion({ C, $ }); // Phase 2
   });

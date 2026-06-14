@@ -48,6 +48,12 @@ window.CTN = {
     cta: { label: "Montre-nous ce que tu as", url: "mailto:myofficielbooking@gmail.com" },
     sous: "Pas de CV. Juste du talent."
   },
+  galerie: {
+    titre: "Galerie",
+    teaser: "Bientôt.",
+    sous: "Les visuels, les clips, les coulisses de la CTN — ça arrive. Coming soon.",
+    items: []   // à remplir avec les vrais visuels plus tard : { src, alt }
+  },
   marquee: "FOR MUSIC ★ FOR ART ★ FOR TALENT ★ CTN MAFIA ★ SINCE 2024 ★ TO REACH THE WORLD ★ ",
   contactEmail: "myofficielbooking@gmail.com",
   socials: {
