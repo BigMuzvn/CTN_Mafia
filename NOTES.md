@@ -103,6 +103,13 @@
 - **#3 Fondu → statique.** Le fondu (dégradé) retiré : alternance noir/blanc **nette** (lisibilité prime, comme demandé).
 - a11y / `prefers-reduced-motion` conservés (transitions CSS coupées en reduced-motion). `node --check` OK, debug retiré.
 - **Reste** : Unité 5 (responsive + a11y finale), Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages). Rappel Cowork : au déploiement, **signaler ici** pour le backup Drive (vider le dossier Drive d'abord).
+
+### 2026-06-14 — 4 modifs (Close, marquee, carrousel, logo) — Claude Code (commit `995c675`)
+- **#1 Bouton Close visible** : quand le menu est ouvert, le bouton passe en **noir** (visible sur le panneau blanc) ; retour **blanc + mix-blend** à la fermeture (auto-contraste au scroll). Vérifié au screenshot (CLOSE noir lisible).
+- **#2 Marquee → défilement infini** : la bande rouge re-défile en boucle (retrait du *gate* de visibilité qui la figeait + mesure robuste de la largeur sur `load`/`resize`) + skew selon la vélocité. Statique en `reduced-motion`.
+- **#3 Collectif → CARROUSEL de membres** : StaggeredMenu-style **porté en vanilla + GSAP** (pas de React/Tailwind/shadcn). Carte active agrandie + **tilt 3D** des inactives + **parallaxe souris** (image) + **flèches préc/suiv** + **clic pour focus**. **3 cartes** : Muzvn + **Këzo** (producteur, placeholder) + **Nyx** (direction visuelle, placeholder) dans `config.js` (`collectif.membres`). **Fallback emblème** si photo manquante. Bio affichée sur la carte active. a11y (rôles/labels, flèches ≥44px) + `reduced-motion` (pas de tilt/parallaxe). Vérifié au screenshot/log : 3 cartes, Muzvn actif et centré. *(L'ancien RGB split du portrait statique est devenu inerte — le balayage rouge à l'entrée de la section reste.)*
+- **#4 Logo header agrandi** : `.sm-logo-img` ~48→60px (responsive).
+- **Photos à fournir** : Këzo + Nyx (sinon emblème en fallback). **Reste** inchangé : Unité 5 (responsive/a11y) puis Unité 6 (perf vidéo + OG + déploiement).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -157,6 +164,16 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — 4 modifs (après 1ère implémentation menu + sections) (Claude Cowork)**
+
+Brief envoyé par Godson. Trace :
+1. **Bouton « Close » invisible** : panneau ouvert = blanc, texte « Close » reste blanc → invisible. Menu **ouvert → bouton/icône en noir** (visible), blanc à la fermeture (`openMenuButtonColor` + `changeMenuColorOnOpen`, adaptés charte).
+2. **Marquee → défilement infini** : la bande rouge doit boucler en continu (effet v1 #6 : défile + skew vélocité), pas statique. `reduced-motion` → statique.
+3. **Collectif → carrousel de membres** : défiler entre membres (Muzvn 1er). Style = carrousel fourni par Godson (slide active agrandie + tilt 3D + parallaxe souris + flèches + clic focus) — **React + Tailwind + shadcn → à PORTER en vanilla + GSAP** (pas d'intégration directe), cartes membre (photo + nom + rôle ; socials/bio sur l'active), thème CTN ; la carte active peut garder RGB split / balayage rouge. Ajouter dans `config.js` (`collectif.membres`) 2 placeholders à remplacer : **Këzo** (producteur/beatmaker), **Nyx** (direction visuelle/clips) ; photos manquantes → fallback emblème/silhouette.
+4. **Logo header (haut gauche) trop petit → agrandir** (`.sm-logo-img` ~32px → ~48–56px, responsive gardé).
+
+Toujours : vanilla (pas de React/Tailwind), propre, **testé navigateur**, `prefers-reduced-motion` OK, charte + effets validés intacts.
 
 **Note du 2026-06-14 — 3 CORRECTIFS à jour : polices · menu · fondus (Claude Cowork)** *(consolide / met à jour la note « Menu + 2 ajustements » ci-dessous)*
 
