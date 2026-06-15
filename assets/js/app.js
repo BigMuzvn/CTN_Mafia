@@ -53,17 +53,6 @@
   const BG = { hero:"ink", manifeste:"paper", origine:"ink", piliers:"ink", "piliers-detail":"paper", collectif:"ink", galerie:"paper", rejoindre:"ink", reseaux:"paper" };
   Object.entries(BG).forEach(([id, bg]) => { const n = document.getElementById(id); if (n) n.dataset.bg = bg; });
 
-  // Fondu lisible entre deux sections ADJACENTES de couleur opposée (dégradé en haut).
-  // Confiné au padding => le texte reste toujours sur la couleur pleine (zéro inversion).
-  const FADECOL = { ink: "#070707", paper: "#ffffff" };
-  document.querySelectorAll("main .section[data-bg]").forEach(sec => {
-    const prev = sec.previousElementSibling;
-    if (prev && prev.classList.contains("section") && prev.dataset.bg && prev.dataset.bg !== sec.dataset.bg) {
-      sec.style.setProperty("--fade-from", FADECOL[prev.dataset.bg]);
-      sec.classList.add("has-fade");
-    }
-  });
-
   /* ---- Rendus de section ---- */
   const R = window.CTNrender = {};
 
@@ -412,29 +401,20 @@
     const socialLinks = [...wrap.querySelectorAll(".sm-socials-link")];
     let isOpen = false;
 
-    if (G) {
-      gsap.set([panel, ...prelayers], { xPercent: 100 });
-      gsap.set(items, { yPercent: 140, rotate: 8 });
-      gsap.set(numbers, { "--sm-num-opacity": 0 });
-      gsap.set(socialLinks, { y: 20, opacity: 0 });
-    }
-
+    // Slide du panneau + prelayers = CSS (via [data-open], fiable, sans conflit GSAP).
+    // GSAP ne gère QUE la mise en scène du contenu (items/numéros/socials + icône/texte).
     const openMenu = () => {
       if (isOpen) return; isOpen = true;
       wrap.dataset.open = ""; panel.removeAttribute("inert"); panel.setAttribute("aria-hidden", "false");
       toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Fermer le menu");
       if (G) {
-        gsap.killTweensOf([panel, ...prelayers, ...items, ...numbers, ...socialLinks, icon, textInner]);
-        const tl = gsap.timeline();
-        prelayers.forEach((el, i) => tl.fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: .5, ease: "power4.out" }, i * .07));
-        tl.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: .65, ease: "power4.out" }, prelayers.length * .07);
-        tl.fromTo(items, { yPercent: 140, rotate: 8 }, { yPercent: 0, rotate: 0, duration: .9, ease: "power4.out", stagger: .08 }, "-=.4");
-        tl.fromTo(numbers, { "--sm-num-opacity": 0 }, { "--sm-num-opacity": 1, duration: .6, stagger: .06 }, "<+.1");
-        tl.fromTo(socialLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .06 }, "<");
+        gsap.killTweensOf([...items, ...numbers, ...socialLinks, icon, textInner]);
+        gsap.fromTo(items, { yPercent: 140, rotate: 8 }, { yPercent: 0, rotate: 0, duration: .9, ease: "power4.out", stagger: .08, delay: .15 });
+        gsap.fromTo(numbers, { "--sm-num-opacity": 0 }, { "--sm-num-opacity": 1, duration: .6, stagger: .06, delay: .25 });
+        gsap.fromTo(socialLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .06, delay: .3 });
         gsap.to(icon, { rotate: 225, duration: .7, ease: "power4.out" });
         gsap.to(textInner, { yPercent: -50, duration: .5, ease: "power3.out" });
       } else {
-        panel.style.transform = "translateX(0)"; prelayers.forEach(el => el.style.transform = "translateX(0)");
         icon.style.transform = "rotate(45deg)"; textInner.style.transform = "translateY(-50%)";
       }
     };
@@ -443,14 +423,9 @@
       delete wrap.dataset.open; panel.setAttribute("inert", ""); panel.setAttribute("aria-hidden", "true");
       toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Ouvrir le menu");
       if (G) {
-        gsap.killTweensOf([panel, ...prelayers, icon, textInner]);
-        gsap.to([...prelayers, panel], { xPercent: 100, duration: .35, ease: "power3.in", onComplete: () => {
-          gsap.set(items, { yPercent: 140, rotate: 8 }); gsap.set(numbers, { "--sm-num-opacity": 0 }); gsap.set(socialLinks, { y: 20, opacity: 0 });
-        }});
         gsap.to(icon, { rotate: 0, duration: .35, ease: "power3.inOut" });
         gsap.to(textInner, { yPercent: 0, duration: .4, ease: "power3.out" });
       } else {
-        panel.style.transform = "translateX(100%)"; prelayers.forEach(el => el.style.transform = "translateX(100%)");
         icon.style.transform = ""; textInner.style.transform = "";
       }
     };
