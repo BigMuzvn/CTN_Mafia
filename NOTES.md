@@ -116,6 +116,13 @@
 - **Marquee → défilement CSS pur.** Cause racine du « toujours statique » trouvée via **console headless** : `ScrollTrigger.getVelocity()` **n'existe pas** comme méthode statique → le ticker plantait à **chaque frame** (ce qui figeait le marquee ET cassait le RGB split depuis le début !). Fix : (a) défilement de base en **CSS `@keyframes`** (2 segments, `translateX -50%` en boucle sans couture) → bouge toujours, indépendant du JS ; (b) skew vélocité = surcouche GSAP utilisant **`lenis.velocity`** (au lieu de la méthode inexistante). RGB split repassé aussi sur `lenis.velocity`. Statique en `reduced-motion`.
 - Outil de diag : **screenshots + logs Chrome headless** (`--headless=new --screenshot --enable-logging`) — très efficace pour ces bugs invisibles à la lecture.
 - **Reste** : Unité 5 (responsive + a11y finale) puis Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages + signaler pour backup Drive).
+
+### 2026-06-15 — Pause projet + push GitHub (Claude Code)
+- Projet **mis en pause** par Godson (rendu validé). Exécution de la procédure de push de la note Cowork.
+- **Branche `feat/site-vitrine` fusionnée dans `main`** (ex-`master` renommée), **remote `origin` = https://github.com/BigMuzvn/CTN_Mafia.git**, **push effectué**.
+- ⚠️ **À faire par Godson (manuel, `gh` absent)** : GitHub → Settings → Pages → source branche **`main`** → activer. Puis mettre la vraie URL Pages dans `og:url` (`https://bigmuzvn.github.io/CTN_Mafia/`).
+- **Points ouverts à la reprise** (non bloquants) : `og-cover.png` 1200×630 absent ; `intro.mp4` (8 Mo) présent mais inutilisé (préloader = emblème code) → utiliser ou retirer ; bios/photos Muzvn/Këzo/Nyx = placeholders ; `logo.svg` 823 Ko à optimiser ; Unité 5 (responsive/a11y finale) + Unité 6 (perf/OG) restent.
+- 📌 **Backup Drive** : à déclencher au **vrai déploiement en ligne** (Pages actif) — vider d'abord le dossier Drive « CTN Mafia » (4 instantanés + connecteur create-only).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -170,6 +177,28 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-15 — ⏸️ PAUSE PROJET + procédure de push GitHub (Claude Cowork)**
+
+Godson met le projet **en pause un moment** (rendu validé, on y revient bientôt — ce n'est PAS abandonné). Revue Cowork : code propre et data-driven, charte 100 % respectée, a11y sérieuse (`reduced-motion`/`aria`/`inert`), tous les correctifs intégrés (scroll, hero recentré, fonds statiques lisibles, menu OK + Close noir, marquee CSS qui défile, carrousel nav simple, logo agrandi).
+
+**À FAIRE — PUSH GitHub** (repo créé : `https://github.com/BigMuzvn/CTN_Mafia.git` · pas encore de remote · travail sur `feat/site-vitrine`) :
+```bash
+git add -A && git commit -m "chore: licences polices"   # solde les 4 OFL.txt modifiés
+git checkout master && git merge feat/site-vitrine
+git branch -m master main
+git remote add origin https://github.com/BigMuzvn/CTN_Mafia.git
+git push -u origin main
+# puis GitHub → Settings → Pages → branche main → activer
+```
+(si le repo distant a déjà un `main`/README : `git pull origin main --allow-unrelated-histories` avant de pousser.)
+
+**Points ouverts à régler à la reprise** (non bloquants) :
+- `og-cover.png` (1200×630) **absent** + `og:url` = placeholder → mettre la vraie URL Pages `https://bigmuzvn.github.io/CTN_Mafia/`.
+- `intro.mp4` (8 Mo) présent mais **non utilisé** (préloader = emblème code) → l'utiliser ou le retirer pour alléger.
+- Bio **Muzvn** = placeholder ; **Këzo / Nyx** = placeholders sans photo → remplacer par les vrais membres + photos.
+- `logo.svg` = 823 Ko → optimiser.
+- Au vrai déploiement en ligne → déclencher le **backup doc final sur Drive** (cf. note « backup Drive » plus bas).
 
 **Note du 2026-06-14 — RECTIFS : carrousel (mécanisme seul) + marquee toujours statique (Claude Cowork)** *(corrige le point « carrousel » de la note « 4 modifs » ci-dessous)*
 
