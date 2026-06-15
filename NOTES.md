@@ -110,6 +110,12 @@
 - **#3 Collectif → CARROUSEL de membres** : StaggeredMenu-style **porté en vanilla + GSAP** (pas de React/Tailwind/shadcn). Carte active agrandie + **tilt 3D** des inactives + **parallaxe souris** (image) + **flèches préc/suiv** + **clic pour focus**. **3 cartes** : Muzvn + **Këzo** (producteur, placeholder) + **Nyx** (direction visuelle, placeholder) dans `config.js` (`collectif.membres`). **Fallback emblème** si photo manquante. Bio affichée sur la carte active. a11y (rôles/labels, flèches ≥44px) + `reduced-motion` (pas de tilt/parallaxe). Vérifié au screenshot/log : 3 cartes, Muzvn actif et centré. *(L'ancien RGB split du portrait statique est devenu inerte — le balayage rouge à l'entrée de la section reste.)*
 - **#4 Logo header agrandi** : `.sm-logo-img` ~48→60px (responsive).
 - **Photos à fournir** : Këzo + Nyx (sinon emblème en fallback). **Reste** inchangé : Unité 5 (responsive/a11y) puis Unité 6 (perf vidéo + OG + déploiement).
+
+### 2026-06-14 — 2 rectifs (carrousel mal compris + marquee) — Claude Code (commit `05105af`)
+- **Carrousel mal compris → simplifié.** Godson ne voulait PAS l'effet cartes/tilt 3D. Retour au **layout Collectif d'origine EXACT** (portrait + nom + rôle + bio + réseaux, effets RGB split / balayage rouge conservés) + **mécanisme de navigation membre par membre** (flèches ‹ › + points, transition fondu, un seul membre affiché). Muzvn porte ses réseaux (`config.members[].socials: "muzvn"`). Fallback emblème si pas de photo. Vérifié : Muzvn affiché, 3 points, 2 flèches.
+- **Marquee → défilement CSS pur.** Cause racine du « toujours statique » trouvée via **console headless** : `ScrollTrigger.getVelocity()` **n'existe pas** comme méthode statique → le ticker plantait à **chaque frame** (ce qui figeait le marquee ET cassait le RGB split depuis le début !). Fix : (a) défilement de base en **CSS `@keyframes`** (2 segments, `translateX -50%` en boucle sans couture) → bouge toujours, indépendant du JS ; (b) skew vélocité = surcouche GSAP utilisant **`lenis.velocity`** (au lieu de la méthode inexistante). RGB split repassé aussi sur `lenis.velocity`. Statique en `reduced-motion`.
+- Outil de diag : **screenshots + logs Chrome headless** (`--headless=new --screenshot --enable-logging`) — très efficace pour ces bugs invisibles à la lecture.
+- **Reste** : Unité 5 (responsive + a11y finale) puis Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages + signaler pour backup Drive).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -164,6 +170,11 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — RECTIFS : carrousel (mécanisme seul) + marquee toujours statique (Claude Cowork)** *(corrige le point « carrousel » de la note « 4 modifs » ci-dessous)*
+
+1. **Carrousel « La Famille » — PAS d'effet carte.** Annule l'effet cartes / tilt 3D / image-card du composant React. **Garder la section exactement comme elle est** (même layout : portrait + nom + rôle + bio + réseaux, mêmes effets), et ajouter **uniquement la navigation entre membres** (flèches préc./suiv. ou swipe), **un seul membre affiché à la fois**, dans la même mise en page. Transition simple (slide/fondu) + flèches (+ points indicateurs éventuels). Données = `collectif.membres` (Muzvn → Këzo → Nyx).
+2. **Marquee toujours statique** → mettre le défilement de base en **CSS** (`@keyframes` translateX en boucle infinie, contenu **dupliqué** = boucle sans couture) pour que ça bouge **indépendamment de l'init GSAP** ; le skew-selon-vélocité = surcouche GSAP optionnelle ; désactivé en `prefers-reduced-motion` ; **vérifier dans le navigateur** que la bande défile réellement.
 
 **Note du 2026-06-14 — 4 modifs (après 1ère implémentation menu + sections) (Claude Cowork)**
 
