@@ -37,7 +37,7 @@ window.CTN = {
     titre: "La famille",
     intro: "Derrière CTN Mafia, des têtes, pas des logos.",
     membres: [
-      { nom: "Muzvn", role: "Fondateur & visage du collectif", bio: "[Artiste / rappeur / producteur — à préciser]. L'étincelle de CTN. [Bio courte : qui tu es, d'où tu viens, ce que tu portes.]", photo: "assets/img/muzvn.jpeg" },
+      { nom: "Muzvn", role: "Fondateur & visage du collectif", bio: "[Artiste / rappeur / producteur — à préciser]. L'étincelle de CTN. [Bio courte : qui tu es, d'où tu viens, ce que tu portes.]", photo: "assets/img/muzvn.jpeg", socials: "muzvn" },
       { nom: "Këzo", role: "Producteur / beatmaker", bio: "L'architecte du son CTN : c'est lui qui pose les prods qui cognent.", photo: "" },
       { nom: "Nyx", role: "Direction visuelle & clips", bio: "L'œil de la famille : pochettes, clips, identité visuelle.", photo: "" }
     ]

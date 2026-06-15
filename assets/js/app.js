@@ -82,8 +82,9 @@
   };
 
   R.renderMarquee = ({ C }) => {
+    const seg = `<span class="marquee-seg">${C.marquee.repeat(3)}</span>`;
     document.querySelectorAll("[data-marquee]").forEach(node => {
-      node.innerHTML = `<div class="marquee-row"><span>${C.marquee.repeat(4)}</span></div>`;
+      node.innerHTML = `<div class="marquee-track">${seg}${seg}</div>`; // 2 segments identiques -> boucle -50% sans couture
     });
   };
 
@@ -133,30 +134,35 @@
 
   R.renderCollectif = ({ C, $ }) => {
     const membres = C.collectif.membres || [];
-    const card = (m, i) => `
-      <li class="ccard${i === 0 ? " is-active" : ""}" data-index="${i}" role="group" aria-roledescription="membre" aria-label="${esc(m.nom)}">
-        <div class="ccard-media">
-          ${m.photo
-            ? `<img class="ccard-img" src="${m.photo}" alt="Portrait de ${esc(m.nom)}" loading="lazy">`
-            : `<div class="ccard-fallback" aria-hidden="true">${window.CTNemblem(160)}</div>`}
-        </div>
-        <div class="ccard-info">
-          <h3 class="ccard-nom h-display">${m.nom}</h3>
-          <p class="ccard-role">${m.role}</p>
-          <p class="ccard-bio">${m.bio}</p>
-        </div>
-      </li>`;
+    const m0 = membres[0] || {};
+    const socHTML = (m) => ((m.socials && C.socials[m.socials]) || [])
+      .map(s => `<li><a class="soc-link" href="${s.url}" target="_blank" rel="noopener" aria-label="${esc(s.label)}"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#ic-${s.icon}"></use></svg><span>${esc(s.label)}</span></a></li>`).join("");
+    const dots = membres.map((m, i) => `<button class="col-dot${i === 0 ? " is-active" : ""}" type="button" data-index="${i}" aria-label="Voir ${esc(m.nom)}"></button>`).join("");
     $("#collectif").innerHTML = `
       <div class="wrap">
         <p class="kicker">${C.collectif.titre}</p>
         <p class="col-intro h-display">${C.collectif.intro}</p>
-      </div>
-      <div class="carousel" id="collectif-carousel" aria-label="Membres du collectif" aria-roledescription="carrousel">
-        <ul class="carousel-track">${membres.map(card).join("")}</ul>
-        <div class="carousel-controls">
-          <button class="carousel-btn" type="button" data-dir="-1" aria-label="Membre précédent">‹</button>
-          <button class="carousel-btn" type="button" data-dir="1" aria-label="Membre suivant">›</button>
+        <div class="col-stage" id="col-stage">
+          <div class="col-lead">
+            <figure class="col-portrait${m0.photo ? "" : " is-fallback"}" id="col-portrait">
+              <img class="col-img" src="${m0.photo || ""}" alt="${m0.photo ? "Portrait de " + esc(m0.nom) : ""}" loading="lazy">
+              <div class="col-fallback" aria-hidden="true">${window.CTNemblem(180)}</div>
+              <span class="rgb rgb-r" aria-hidden="true"></span><span class="rgb rgb-b" aria-hidden="true"></span>
+            </figure>
+            <div class="col-bio">
+              <h3 class="col-nom h-display">${esc(m0.nom || "")}</h3>
+              <p class="col-role">${esc(m0.role || "")}</p>
+              <p class="col-text">${esc(m0.bio || "")}</p>
+              <ul class="soc-list">${socHTML(m0)}</ul>
+            </div>
+          </div>
         </div>
+        ${membres.length > 1 ? `
+        <div class="col-nav">
+          <button class="col-arrow" type="button" data-dir="-1" aria-label="Membre précédent">‹</button>
+          <div class="col-dots">${dots}</div>
+          <button class="col-arrow" type="button" data-dir="1" aria-label="Membre suivant">›</button>
+        </div>` : ""}
       </div>`;
   };
 
@@ -261,17 +267,10 @@
     gsap.to(".kinetic-huge", { xPercent: -30, ease: "none",
       scrollTrigger: { trigger: "#manifeste", start: "top bottom", end: "bottom top", scrub: true } });
 
-    // ---- Marquee : défilement infini + skew selon la vélocité du scroll ----
-    document.querySelectorAll(".marquee-row").forEach(row => {
-      let half = 0, x = 0;
-      const measure = () => { half = row.scrollWidth / 2 || row.offsetWidth || 1; };
-      measure(); addEventListener("load", measure); addEventListener("resize", measure);
+    // ---- Marquee : défilement de base en CSS (keyframes). Ici, surcouche skew (vélocité Lenis). ----
+    document.querySelectorAll(".marquee").forEach(m => {
       gsap.ticker.add(() => {
-        const v = ScrollTrigger.getVelocity() || 0;
-        x -= 1.2 + Math.abs(v) / 220;
-        if (x <= -half) x += half;
-        const sk = gsap.utils.clamp(-14, 14, v / -200);
-        row.style.transform = `translateX(${x}px) skewX(${sk}deg)`;
+        m.style.transform = `skewX(${gsap.utils.clamp(-12, 12, (lenis.velocity || 0) * -0.5)}deg)`;
       });
     });
 
@@ -317,7 +316,7 @@
             if (!active) { r.style.transform = b.style.transform = img.style.transform = ""; } } });
         gsap.ticker.add(() => {
           if (!active) return;
-          const v = gsap.utils.clamp(-60, 60, (ScrollTrigger.getVelocity() || 0) / 40);
+          const v = gsap.utils.clamp(-60, 60, (lenis.velocity || 0) * 1.6);
           r.style.transform = `translate(${v * .5}px,${v * .3}px)`;
           b.style.transform = `translate(${-v * .5}px,${-v * .3}px)`;
           img.style.transform = `skewY(${v * .05}deg) scale(${1 + Math.abs(v) * .0012})`;
@@ -458,45 +457,44 @@
     });
   };
 
-  /* ---- Carrousel « La Famille » (vanilla + GSAP) ---- */
-  window.CTNinitCarousel = () => {
+  /* ---- Collectif : navigation membre par membre (même layout, fondu) ---- */
+  window.CTNinitCollectif = () => {
+    const C = window.CTN;
+    const root = document.getElementById("collectif");
+    const stage = document.getElementById("col-stage");
+    if (!root || !stage) return;
+    const membres = (C.collectif && C.collectif.membres) || [];
+    if (membres.length < 2) return; // pas de navigation s'il n'y a qu'un membre
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const root = document.getElementById("collectif-carousel");
-    if (!root) return;
-    const track = root.querySelector(".carousel-track");
-    const cards = [...root.querySelectorAll(".ccard")];
-    if (!cards.length) return;
+    const fig = stage.querySelector(".col-portrait"), img = stage.querySelector(".col-img");
+    const nom = stage.querySelector(".col-nom"), role = stage.querySelector(".col-role"), text = stage.querySelector(".col-text");
+    const socList = stage.querySelector(".soc-list"), lead = stage.querySelector(".col-lead");
+    const rgb = [...stage.querySelectorAll(".rgb")], dots = [...root.querySelectorAll(".col-dot")];
+    const ico = n => `<svg class="ic" width="24" height="24" aria-hidden="true"><use href="#ic-${n}"></use></svg>`;
     let current = 0;
 
-    const layout = () => {
-      const c = cards[current];
-      const offset = root.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
-      track.style.transform = `translateX(${offset}px)`;
-      cards.forEach((el, i) => el.classList.toggle("is-active", i === current));
+    const fill = i => {
+      const m = membres[i];
+      if (m.photo) { img.src = m.photo; img.alt = "Portrait de " + m.nom; fig.classList.remove("is-fallback"); rgb.forEach(l => l.style.backgroundImage = `url("${m.photo}")`); }
+      else { img.removeAttribute("src"); fig.classList.add("is-fallback"); }
+      nom.textContent = m.nom; role.textContent = m.role; text.textContent = m.bio;
+      socList.innerHTML = ((m.socials && C.socials[m.socials]) || [])
+        .map(s => `<li><a class="soc-link" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${ico(s.icon)}<span>${s.label}</span></a></li>`).join("");
+      dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
     };
-    const goTo = i => { current = (i + cards.length) % cards.length; layout(); };
+    const show = i => {
+      i = (i + membres.length) % membres.length;
+      if (i === current) return;
+      if (window.gsap && !reduce) {
+        gsap.to(lead, { opacity: 0, y: 12, duration: .22, ease: "power2.in", onComplete: () => {
+          current = i; fill(i);
+          gsap.fromTo(lead, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: "power2.out" });
+        }});
+      } else { current = i; fill(i); }
+    };
 
-    root.querySelectorAll(".carousel-btn").forEach(b =>
-      b.addEventListener("click", () => goTo(current + Number(b.dataset.dir))));
-    cards.forEach((c, i) => c.addEventListener("click", () => { if (i !== current) goTo(i); }));
-
-    // parallaxe souris sur l'image de la carte active (pointeur fin, hors reduced-motion)
-    if (!reduce && window.gsap && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-      cards.forEach(c => {
-        const img = c.querySelector(".ccard-img");
-        if (!img) return;
-        c.addEventListener("mousemove", e => {
-          if (!c.classList.contains("is-active")) return;
-          const r = c.getBoundingClientRect();
-          gsap.to(img, { x: (e.clientX - (r.left + r.width / 2)) / 12, y: (e.clientY - (r.top + r.height / 2)) / 12, duration: .4 });
-        });
-        c.addEventListener("mouseleave", () => gsap.to(img, { x: 0, y: 0, duration: .5 }));
-      });
-    }
-
-    layout();
-    addEventListener("resize", layout);
-    addEventListener("load", layout);   // re-centre après chargement des polices/images
+    root.querySelectorAll(".col-arrow").forEach(b => b.addEventListener("click", () => show(current + Number(b.dataset.dir))));
+    dots.forEach((d, i) => d.addEventListener("click", () => show(i)));
   };
 
   /* ---- Boot ---- */
@@ -506,6 +504,6 @@
       .forEach(name => { try { R["render"+name] && R["render"+name]({ C, $, el, esc }); } catch (e) { console.error("render", name, e); } });
     window.CTNinitMotion && window.CTNinitMotion({ C, $ }); // Phase 2
     window.CTNinitMenu && window.CTNinitMenu({ C });        // menu (toujours, même reduced-motion)
-    window.CTNinitCarousel && window.CTNinitCarousel();     // carrousel collectif
+    window.CTNinitCollectif && window.CTNinitCollectif();   // navigation membre (collectif)
   });
 })();
