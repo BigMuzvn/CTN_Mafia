@@ -120,9 +120,9 @@
 ### 2026-06-15 — Pause projet + push GitHub (Claude Code)
 - Projet **mis en pause** par Godson (rendu validé). Exécution de la procédure de push de la note Cowork.
 - **Branche `feat/site-vitrine` fusionnée dans `main`** (ex-`master` renommée), **remote `origin` = https://github.com/BigMuzvn/CTN_Mafia.git**, **push effectué**.
-- ⚠️ **À faire par Godson (manuel, `gh` absent)** : GitHub → Settings → Pages → source branche **`main`** → activer. Puis mettre la vraie URL Pages dans `og:url` (`https://bigmuzvn.github.io/CTN_Mafia/`).
+- ✅ **GitHub Pages ACTIVÉ** par Godson (source `main`). **Site EN LIGNE et vérifié (HTTP 200)** : **https://bigmuzvn.github.io/CTN_Mafia/**. `og:url` + `og:image`/`twitter:image` passés en **URL absolues de prod** (commit `07dd138`).
 - **Points ouverts à la reprise** (non bloquants) : `og-cover.png` 1200×630 absent ; `intro.mp4` (8 Mo) présent mais inutilisé (préloader = emblème code) → utiliser ou retirer ; bios/photos Muzvn/Këzo/Nyx = placeholders ; `logo.svg` 823 Ko à optimiser ; Unité 5 (responsive/a11y finale) + Unité 6 (perf/OG) restent.
-- 📌 **Backup Drive** : à déclencher au **vrai déploiement en ligne** (Pages actif) — vider d'abord le dossier Drive « CTN Mafia » (4 instantanés + connecteur create-only).
+- 📣 **SIGNAL backup Drive (déploiement final atteint)** : le site est **déployé et en ligne** → Cowork peut **pousser la doc finale sur Drive**. ⚠️ **Godson doit d'abord VIDER** le dossier Drive « CTN Mafia » (4 instantanés déjà présents ; connecteur **create-only**, ne sait ni écraser ni supprimer), puis redéclencher le push. (Claude Code ne fait pas le push Drive — c'est le rôle de Cowork.)
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
