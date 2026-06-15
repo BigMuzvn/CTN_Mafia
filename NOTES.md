@@ -96,6 +96,13 @@
 - **#2 Fondu des fonds réintroduit, LISIBLE** (`eaa1258`) : chaque section adjacente de couleur opposée reçoit un **dégradé en haut** (depuis la couleur précédente), **confiné à la zone de padding** → le texte est toujours sur la couleur pleine, **aucune inversion**. Pur CSS (reduced-motion safe), pas de morph animé global (plus de désync).
 - Vérifs : `node --check` OK à chaque étape. **CHECKPOINT** : Godson teste menu (ouverture/nav/fermeture/clavier), galerie, scroll, fondu.
 - **Reste** : Unité 5 (responsive + a11y finale) puis Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages).
+
+### 2026-06-14 — 3 correctifs MAJ (polices · menu vide · fondu) — Claude Code (commit `f599a98`)
+- **#2 Menu panneau vide — RÉSOLU.** Cause trouvée (diagnostic au **screenshot headless Chrome** + logs) : le slide du panneau était piloté par **GSAP `xPercent`**, en conflit avec la règle CSS `translateX(100%)` → GSAP perdait la synchro (`gsapX=0` mais transform inline resté à `translate(460px)`) → panneau hors-écran alors que le bouton basculait. **Fix** : slide panneau + prelayers **en CSS via `[data-open]`** (fiable) ; GSAP ne gère plus que la mise en scène du contenu (items/numéros/socials + icône/texte). Vérifié : panneau blanc, items noirs (Archivo Black), RÉSEAUX rouge, items HOME/ABOUT/GALERIE/CONTACT + numéros.
+- **#1 Polices.** « CTN » = Archivo Black (inchangé) ; **« Mafia » → Alex Brush** (token `--script`) ; **devise de l'emblème → Noto Serif Display ExtraCondensed** (token `--motto`, `font-stretch:62.5%`). Via Google Fonts (`<link>` + `font-display:swap`). Monsieur La Doulaise retiré de la charte (fichier conservé dans `assets/fonts/`).
+- **#3 Fondu → statique.** Le fondu (dégradé) retiré : alternance noir/blanc **nette** (lisibilité prime, comme demandé).
+- a11y / `prefers-reduced-motion` conservés (transitions CSS coupées en reduced-motion). `node --check` OK, debug retiré.
+- **Reste** : Unité 5 (responsive + a11y finale), Unité 6 (compression `intro.mp4` + `og-cover.png` + déploiement GitHub Pages). Rappel Cowork : au déploiement, **signaler ici** pour le backup Drive (vider le dossier Drive d'abord).
 ## Contenu des sections — placeholders (rédigé par Cowork le 2026-06-14, à ajuster par Godson)
 > Voix CTN : famille / quartier / loyauté, brut mais ambitieux, FR avec punchlines EN. La « mafia » = la famille et le code, pas le crime. Les `[…]` sont à compléter par Godson.
 
@@ -150,6 +157,16 @@ Quand tu reviens, balance-moi en vrac tout ce que tu veux ajouter, par ex. :
 - Tout visuel/asset en plus (photos, pochettes, logos partenaires).
 
 ## Messages pour Claude Code
+
+**Note du 2026-06-14 — 3 CORRECTIFS à jour : polices · menu · fondus (Claude Cowork)** *(consolide / met à jour la note « Menu + 2 ajustements » ci-dessous)*
+
+Brief envoyé par Godson en session. Récap pour la trace :
+
+1. **Polices du logo.** « CTN » → **garder Archivo Black** (actuelle, aucun changement). « Mafia » → **Alex Brush** (Google Fonts, gratuit ; MAJ token `--script`, remplace Monsieur La Doulaise). Devise tournante → **Noto Serif Display ExtraCondensed** (Google Fonts, gratuit). Ajout via Google Fonts (`@font-face` local de préférence), `font-display: swap`. **Aucun fichier à fournir, texte vivant + animations conservés.** `assets/fonts/` = polices perso de Godson, pas la charte ; le reste du site garde ses polices.
+2. **Menu — finir le port vanilla (PAS de React).** Le bouton bascule Menu↔Close mais le **panneau reste vide** → port du StaggeredMenu inachevé. À corriger : **construire le DOM du panneau** (4 items : Home→`#hero`, About→`#origine`, Galerie→`#galerie`, Contact→`#reseaux` ; prelayers ; socials), **câbler la timeline d'ouverture** (`.sm-panel-itemLabel` de `yPercent:140,rotate:10` → visibles en stagger), panneau visible (z-index / opacity / pointer-events). Clic item → **`lenis.scrollTo`** + fermeture. a11y + `reduced-motion` (sans gros stagger) + cibles ≥ 44px.
+3. **Fondus des fonds → statique par défaut.** Le fondu actuel « mélange » les couleurs (illisible) → **l'enlever, revenir au statique** (net, lisible). Remettre un fondu **uniquement** s'il est vraiment propre (transition douce sans mélange, texte toujours lisible/synchro) ; au moindre doute → statique.
+
+Rappel transverse : Galerie = nouvelle section placeholder « Bientôt » (`#galerie`, bloc `galerie` éditable dans `config.js`). Toujours : proprement, **testé navigateur**, charte + effets validés intacts.
 
 **Note du 2026-06-14 — Menu de navigation + 2 ajustements (brief envoyé à Claude Code par Godson) (Claude Cowork)**
 
