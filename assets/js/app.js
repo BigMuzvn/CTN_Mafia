@@ -132,26 +132,31 @@
   };
 
   R.renderCollectif = ({ C, $ }) => {
-    const [lead, ...rest] = C.collectif.membres;
+    const membres = C.collectif.membres || [];
+    const card = (m, i) => `
+      <li class="ccard${i === 0 ? " is-active" : ""}" data-index="${i}" role="group" aria-roledescription="membre" aria-label="${esc(m.nom)}">
+        <div class="ccard-media">
+          ${m.photo
+            ? `<img class="ccard-img" src="${m.photo}" alt="Portrait de ${esc(m.nom)}" loading="lazy">`
+            : `<div class="ccard-fallback" aria-hidden="true">${window.CTNemblem(160)}</div>`}
+        </div>
+        <div class="ccard-info">
+          <h3 class="ccard-nom h-display">${m.nom}</h3>
+          <p class="ccard-role">${m.role}</p>
+          <p class="ccard-bio">${m.bio}</p>
+        </div>
+      </li>`;
     $("#collectif").innerHTML = `
       <div class="wrap">
         <p class="kicker">${C.collectif.titre}</p>
         <p class="col-intro h-display">${C.collectif.intro}</p>
-        <div class="col-lead">
-          <figure class="col-portrait" id="col-portrait">
-            ${lead.photo ? `<img src="${lead.photo}" alt="Portrait de ${esc(lead.nom)}" loading="lazy" width="800" height="1000">` : ""}
-            <span class="rgb rgb-r" aria-hidden="true"></span><span class="rgb rgb-b" aria-hidden="true"></span>
-          </figure>
-          <div class="col-bio">
-            <h3 class="col-nom h-display">${lead.nom}</h3>
-            <p class="col-role">${lead.role}</p>
-            <p class="col-text">${lead.bio}</p>
-            <ul class="soc-list" data-socials="muzvn"></ul>
-          </div>
+      </div>
+      <div class="carousel" id="collectif-carousel" aria-label="Membres du collectif" aria-roledescription="carrousel">
+        <ul class="carousel-track">${membres.map(card).join("")}</ul>
+        <div class="carousel-controls">
+          <button class="carousel-btn" type="button" data-dir="-1" aria-label="Membre précédent">‹</button>
+          <button class="carousel-btn" type="button" data-dir="1" aria-label="Membre suivant">›</button>
         </div>
-        <ul class="col-members">
-          ${rest.map(m => `<li><strong>${m.nom}</strong> — ${m.role} · ${m.bio}</li>`).join("")}
-        </ul>
       </div>`;
   };
 
@@ -256,15 +261,15 @@
     gsap.to(".kinetic-huge", { xPercent: -30, ease: "none",
       scrollTrigger: { trigger: "#manifeste", start: "top bottom", end: "bottom top", scrub: true } });
 
-    // ---- Marquee : défile + skew vélocité (gaté à la visibilité) ----
+    // ---- Marquee : défilement infini + skew selon la vélocité du scroll ----
     document.querySelectorAll(".marquee-row").forEach(row => {
-      const half = row.scrollWidth / 2; let x = 0, active = true;
-      ScrollTrigger.create({ trigger: row, start: "top bottom", end: "bottom top", onToggle: s => active = s.isActive });
+      let half = 0, x = 0;
+      const measure = () => { half = row.scrollWidth / 2 || row.offsetWidth || 1; };
+      measure(); addEventListener("load", measure); addEventListener("resize", measure);
       gsap.ticker.add(() => {
-        if (!active) return;
         const v = ScrollTrigger.getVelocity() || 0;
         x -= 1.2 + Math.abs(v) / 220;
-        if (x < -half) x += half;
+        if (x <= -half) x += half;
         const sk = gsap.utils.clamp(-14, 14, v / -200);
         row.style.transform = `translateX(${x}px) skewX(${sk}deg)`;
       });
@@ -323,8 +328,6 @@
         gsap.fromTo(sweep, { scaleX: 0, transformOrigin: "left" }, { scaleX: 1, duration: .4, ease: "power2.in",
           onComplete: () => gsap.to(sweep, { scaleX: 0, transformOrigin: "right", duration: .5, ease: "power2.out" }) });
       }});
-      gsap.fromTo("#col-portrait", { yPercent: 10 }, { yPercent: -10, ease: "none",
-        scrollTrigger: { trigger: "#collectif", start: "top bottom", end: "bottom top", scrub: true } });
     } else {
       gsap.from(".hero-emblem", { scale: .9, opacity: .4,
         scrollTrigger: { trigger: "#hero", start: "top top", scrub: true } });
@@ -407,6 +410,7 @@
       if (isOpen) return; isOpen = true;
       wrap.dataset.open = ""; panel.removeAttribute("inert"); panel.setAttribute("aria-hidden", "false");
       toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Fermer le menu");
+      toggle.style.mixBlendMode = "normal"; toggle.style.color = "#070707"; // visible sur le panneau blanc
       if (G) {
         gsap.killTweensOf([...items, ...numbers, ...socialLinks, icon, textInner]);
         gsap.fromTo(items, { yPercent: 140, rotate: 8 }, { yPercent: 0, rotate: 0, duration: .9, ease: "power4.out", stagger: .08, delay: .15 });
@@ -422,6 +426,7 @@
       if (!isOpen) return; isOpen = false;
       delete wrap.dataset.open; panel.setAttribute("inert", ""); panel.setAttribute("aria-hidden", "true");
       toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Ouvrir le menu");
+      toggle.style.mixBlendMode = ""; toggle.style.color = ""; // retour blanc + mix-blend (auto-contraste au scroll)
       if (G) {
         gsap.to(icon, { rotate: 0, duration: .35, ease: "power3.inOut" });
         gsap.to(textInner, { yPercent: 0, duration: .4, ease: "power3.out" });
@@ -453,6 +458,47 @@
     });
   };
 
+  /* ---- Carrousel « La Famille » (vanilla + GSAP) ---- */
+  window.CTNinitCarousel = () => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = document.getElementById("collectif-carousel");
+    if (!root) return;
+    const track = root.querySelector(".carousel-track");
+    const cards = [...root.querySelectorAll(".ccard")];
+    if (!cards.length) return;
+    let current = 0;
+
+    const layout = () => {
+      const c = cards[current];
+      const offset = root.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
+      track.style.transform = `translateX(${offset}px)`;
+      cards.forEach((el, i) => el.classList.toggle("is-active", i === current));
+    };
+    const goTo = i => { current = (i + cards.length) % cards.length; layout(); };
+
+    root.querySelectorAll(".carousel-btn").forEach(b =>
+      b.addEventListener("click", () => goTo(current + Number(b.dataset.dir))));
+    cards.forEach((c, i) => c.addEventListener("click", () => { if (i !== current) goTo(i); }));
+
+    // parallaxe souris sur l'image de la carte active (pointeur fin, hors reduced-motion)
+    if (!reduce && window.gsap && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      cards.forEach(c => {
+        const img = c.querySelector(".ccard-img");
+        if (!img) return;
+        c.addEventListener("mousemove", e => {
+          if (!c.classList.contains("is-active")) return;
+          const r = c.getBoundingClientRect();
+          gsap.to(img, { x: (e.clientX - (r.left + r.width / 2)) / 12, y: (e.clientY - (r.top + r.height / 2)) / 12, duration: .4 });
+        });
+        c.addEventListener("mouseleave", () => gsap.to(img, { x: 0, y: 0, duration: .5 }));
+      });
+    }
+
+    layout();
+    addEventListener("resize", layout);
+    addEventListener("load", layout);   // re-centre après chargement des polices/images
+  };
+
   /* ---- Boot ---- */
   document.addEventListener("DOMContentLoaded", () => {
     injectSprite();
@@ -460,5 +506,6 @@
       .forEach(name => { try { R["render"+name] && R["render"+name]({ C, $, el, esc }); } catch (e) { console.error("render", name, e); } });
     window.CTNinitMotion && window.CTNinitMotion({ C, $ }); // Phase 2
     window.CTNinitMenu && window.CTNinitMenu({ C });        // menu (toujours, même reduced-motion)
+    window.CTNinitCarousel && window.CTNinitCarousel();     // carrousel collectif
   });
 })();
